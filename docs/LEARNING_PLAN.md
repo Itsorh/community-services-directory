@@ -18,8 +18,35 @@ The learner runs the commands, edits React, and stages and commits their work. P
 | --- | --- | --- |
 | 1. Get a website running | Node.js, npm, Vite, JSX, the terminal and Git | The customised app runs locally and the learner makes the first commit |
 | 2. Display services | Components, props, lists and stable keys | A reusable service card displays entries from local sample data |
-| 3. Find services | Controlled inputs, state and filtering | A visitor can search or filter and see an empty state when nothing matches |
+| 3. Find services with live search | Controlled inputs, state and filtering | Matching listings update below the field as the visitor types |
 | 4. Improve the directory | Semantic HTML, keyboard access and responsive layout | The main tasks work on a narrow screen and with a keyboard |
 | 5. Explore content management | Data fetching and the boundary between React and a headless CMS | Explain how an editor could update service information and how React would display it |
 
 Stages after Milestone 1 are a proposed sequence. Pick the next exercise from the [backlog](BACKLOG.md) as the app develops.
+
+## Homepage styling and responsive review
+
+The desktop styling is complete. Use the current homepage as the reference for the phone layout.
+
+1. At 390px, check the logo, title and Menu, then check whether the search field and button need to stack.
+2. At 320px, check heading and tile labels for comfortable wrapping and confirm there is no horizontal scrolling. Keep the icons beside the category labels.
+3. Resize back to desktop and use Tab to check visible focus on the header, search and tile controls.
+
+Once the layout feels right, practise extracting a reusable component, then continue with the service listings and the Stage 3 live-search exercise.
+
+## Stage 3 exercise — Live search
+
+Start after Stage 2, once the page can render a list of fictional services and activities. Reuse that list for the search results.
+
+1. Add a labelled, single-line search field and store what the visitor types in React state.
+2. Filter the sample listings using the current query and show every match directly below the field. Start with case-insensitive title matching. The list updates while you type, without submitting a form.
+3. When the query is empty, show **Explore by interest**. When a query has no matches, show a short message such as “No matches. Try a different word.”
+
+### Check your work
+
+- Type **walking** and check that only the walking group appears. Try **WALKING** and check that the result is the same.
+- Type a word that matches nothing and check that the empty-results message appears.
+- Clear the field and check that **Explore by interest** returns.
+- Explain in your own words what React stores in state and how the results are calculated from it.
+
+Add category filters later, once live search works on its own.

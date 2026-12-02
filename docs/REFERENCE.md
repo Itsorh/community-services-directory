@@ -9,6 +9,7 @@ Run the project commands from the folder containing `package.json`. They work in
 | `npm create vite@latest community-services-directory` | Starts the scaffold wizard for a new project. Choose React and JavaScript to practise from scratch. |
 | `npm install` | Installs dependencies and can update the lockfile as needed. |
 | `npm ci` | Installs dependencies from the existing lockfile and fails if it disagrees with the manifest. |
+| `npm install lucide-react` | Adds the React icon package used by the category tiles. Run it from the project folder. |
 | `npm run dev` | Starts Vite’s development server. Use Ctrl+C to stop it. |
 | `npm run lint` | Runs the project’s ESLint checks. |
 | `npm run build` | Creates the production build in `dist/`. |

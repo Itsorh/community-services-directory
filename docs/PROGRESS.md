@@ -1,7 +1,7 @@
 
 # Project progress
 
-Last updated: 26 November 2026
+Last updated: 2 December 2026
 
 ## Overall progress
 
@@ -55,16 +55,22 @@ Initial commit: `acec768`
 
 ## Milestone 2 — Make the website your own
 
-**Status: Not started — 0 of 8 challenges (0%).**
+**Status: In progress — 4 of 8 challenges (50%).**
 
-- [ ] 2.1 — Remove the Vite starter content
+- [x] 2.1 — Remove the Vite starter content
 - [ ] 2.2 — Understand how React renders the application
-- [ ] 2.3 — Create a basic directory homepage
-- [ ] 2.4 — Explore JSX syntax
-- [ ] 2.5 — Establish global styles and colours
+- [x] 2.3 — Create a basic directory homepage
+- [x] 2.4 — Explore JSX syntax
+- [x] 2.5 — Establish global styles and colours
 - [ ] 2.6 — Create the first custom React component
 - [ ] 2.7 — Build a reusable header and footer
 - [ ] 2.8 — Make the layout responsive
+
+### Homepage styling checkpoint
+
+Desktop homepage styling is complete. The learner reviewed their screenshot and chose wide, rounded category tiles with icons beside the labels. The page has a Derbyshire-branded header, a pale blue search panel and a full-width deep-purple footer. ESLint passed on 2 December 2026.
+
+The mobile layout check is still open. The header and footer are currently in `App.jsx`, with component extraction and live search still ahead.
 
 ## Overall milestone checklist
 
@@ -85,10 +91,9 @@ Initial commit: `acec768`
 
 ## Next actions
 
-1. Begin challenge 2.1.
-2. Remove unnecessary Vite starter content.
-3. Create a clean homepage with a heading and introductory paragraph.
-4. Review the changes and record new learning discoveries.
+1. Check the styled homepage at 390px and 320px, then resize to desktop.
+2. Trace how `main.jsx` renders `App`, then extract the header or footer as a first reusable component.
+3. Render fictional service listings before adding live filtering.
 
 ## Blockers
 

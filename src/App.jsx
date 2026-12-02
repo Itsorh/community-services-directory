@@ -1,47 +1,71 @@
 import './App.css'
-import logo from './assets/logo.svg'
-function App() {
+import { Users, HandHeart, HeartPulse, CalendarDays } from 'lucide-react'
 
-  const sitename = "Community Services Directory"
-  const pageTitle = "Find local Services"
-  const description = "Find local services for children, adults and families."
+function App() {
+  const siteName = 'Derbyshire Directory Reborn'
+
   return (
     <>
-    <header className="site-header">
-      <div className="site-branding">
-      <img src={logo} alt="Derbyshire County Council Logo" className="site-logo" />
-      </div>
-      <div className="siteName">
-        <a href="/" className="site-title">{sitename}</a>
-      </div>
-      <nav className="site-nav" aria-label="main navigation">
-        <ul className="site-menu">
-          <li><a href="/">Home</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">About us</a></li>
-        </ul>
-      </nav>
+      <header className="page-container site-header">
+        <div className="site-branding">
+          <div className="site-logo-container">
+          <img src="src/assets/logo.svg" alt={`${siteName} logo`} className="site-logo" />
+          </div>
+          <div className="site-title">
+          <a href="/">{siteName}</a>
+          </div>
+          <button type="button" className="menu-button">
+            Menu
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </header>
 
-    </header>
+      <main>
+        <section className="search-section">
+          <div className="page-container">
+            <h1>Search the Derbyshire Directory</h1>
+            <p>Search for services, support and activities for children, young people and families.</p>
+          </div>
+          <div className="page-container search-form-container">
+            <form action="/services" method="get">
+              <input type="text" id="search" name="search" placeholder="Search for services" />
+              <button type="submit">Search</button>
+            </form>
+          </div>
+        </section>
 
-    <main>
-        <h1>{pageTitle}</h1>
-        <p>{description}</p>
-        <form action="/services" method="get">
-          <label htmlFor="search">Search for services</label>
-          <input type="text" id="search" name="search" placeholder="Search for services" />
-          <button type="submit">Search</button>
-        </form>
-        <h2>Browse by category</h2>
-        <ul>
-          <li><a href="/services?category=health">Children and families</a></li>
-          <li><a href="/services?category=education">Adult services</a></li>
-          <li><a href="/services?category=employment">Health and wellbeing</a></li>
-          <li><a href="/services?category=legal"> Communnity activities</a></li>
-      </ul>
+        <section>
+          <div className="page-container">
+            <h2>Browse by category</h2>
+            <ul className="category-grid">
+              <li>
+                <a href="/services?category=health">                <Users className="category-icon" aria-hidden="true" />
+                <span>Children and families</span></a></li>
+              <li>
+                <a href="/services?category=education">
+                <HandHeart className="category-icon" aria-hidden="true" />
+                <span>Adult services</span></a>
+              </li>
+              <li>
+                <a href="/services?category=employment">
+                <HeartPulse className="category-icon" aria-hidden="true" />
+                <span>Health and wellbeing</span></a>
+              </li>
+              <li>
+                <a href="/services?category=legal">
+                <CalendarDays className="category-icon" aria-hidden="true" />
+                <span>Community activities</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
       </main>
-      <footer>
-        <p>{sitename} &copy; {new Date().getFullYear()}</p>
+
+      <footer className="site-footer">
+        <section className="page-container">
+        <p>{siteName} &copy; {new Date().getFullYear()}</p>
+        </section>
       </footer>
     </>
   )
