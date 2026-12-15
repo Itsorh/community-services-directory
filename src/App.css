@@ -22,15 +22,16 @@ body {
 }
 
 .page-container {
-width: min(850px, calc(100% - 48px));
-margin-inline: auto;
+  width: min(850px, calc(100% - 48px));
+  margin-inline: auto;
 }
 
-.site-footer {
-  margin-block-start: 3rem;
-  padding-block: 2.5rem;
-  background-color: #42153f;
-  color: #fff;
+.page-container-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(850px, calc(100% - 48px));
+  margin-inline: auto;
 }
 
 .site-branding {
@@ -186,6 +187,25 @@ form {
   padding-block: 2.5rem;
   background-color: #42153f;
   color: #fff;
+}
+
+
+.site-footer ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
 }
 
 .category-icon {
