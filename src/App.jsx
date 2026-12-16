@@ -1,65 +1,11 @@
 import { useState } from 'react'
 import './App.css'
-import { Users, HandHeart, HeartPulse, CalendarDays } from 'lucide-react'
 import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
 import CategoryTile from './CategoryTile'
 import ServiceCard from './ServiceCard'
-
-const categories = [
-  {
-    id:'children-and-families',
-    label: 'Children and families',
-    href: '/services?category=children-and-families',
-    Icon: Users,
-
-  },
-  {
-    id:'adult-services',
-    label: 'Adult services',
-    href: '/services?category=adult-services',
-    Icon: HandHeart,
-  },
-  {
-    id:'health-and-wellbeing',
-    label: 'Health and wellbeing',
-    href: '/services?category=health-and-wellbeing',
-    Icon: HeartPulse,
-  },
-  {
-    id:'community-activities',
-    label: 'Community activities',
-    href: '/services?category=community-activities',
-    Icon: CalendarDays,
-  },
-]
-
-const services = [
-  {
-    id: 'service-1',
-    name: 'Ofsted Registered Childminder',
-    category: 'children-and-families',
-    description: 'Search for an Ofsted registered childminder in Derbyshire.',
-  },
-  {
-    id: 'service-2',
-    name: '2 and 3 Year Old Funding',
-    category: 'children-and-families',
-    description: 'Find out about 2 and 3 year old funding for childcare in Derbyshire.',
-  },
-  {
-    id: 'service-3',
-    name: 'Childcare Vouchers',
-    category: 'children-and-families',
-    description: 'Find out about childcare vouchers and how to use them in Derbyshire.',
-  },
-  {
-    id: 'service-4',
-    name: 'Wraparound Care',
-    category: 'children-and-families',
-    description: 'Search for Wraparound Care  in Derbyshire.',
-  },
-]
+import services from './data/services'
+import { categories } from './data/categories'
 
 function App() {
   const siteName = 'Derbyshire Directory'
