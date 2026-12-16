@@ -1,6 +1,6 @@
 # Community Services Directory
 
-A hands-on React learning project for building a directory that helps people find local support and services. The app currently runs as a JavaScript React + Vite starter with a customised homepage heading.
+A hands-on React learning project for building a directory that helps people find local support and services. The React + Vite directory now has reusable components, live search and a Supabase-backed service and category catalogue (local implementation tested on 16 December 2026; application commit pending at the time of documentation).
 
 ## Run locally
 
@@ -11,17 +11,17 @@ npm ci
 npm run dev
 ```
 
-See [Setup](docs/SETUP.md) for macOS and Windows instructions and the versions used on the original Mac.
+Configure `.env.local` before starting the dev server. See [Setup](docs/SETUP.md) for macOS and Windows instructions and the versions used on the original Mac.
 
 ## Learning documents
 
 | Document | What it covers |
 | --- | --- |
 | [Learning plan](docs/LEARNING_PLAN.md) | How we learn and where the project is headed |
-| [Progress](docs/PROGRESS.md) | Milestone 1, evidence and next checks |
+| [Progress](docs/PROGRESS.md) | Milestones, evidence and next checks |
 | [Backlog](docs/BACKLOG.md) | Future development challenges |
-| [Learning log](docs/LEARNING_LOG.md) | What we discovered while setting up the project |
-| [Reference](docs/REFERENCE.md) | Commands, Git concepts and ignore patterns |
+| [Learning log](docs/LEARNING_LOG.md) | Session discoveries and debugging |
+| [Reference](docs/REFERENCE.md) | Commands, React, JavaScript and database examples |
 | [Pocket learning](docs/POCKET_LEARNING.md) | Short practice exercises for iPhone |
 
 ## Original Vite starter notes

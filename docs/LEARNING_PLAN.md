@@ -50,3 +50,7 @@ Start after Stage 2, once the page can render a list of fictional services and a
 - Explain in your own words what React stores in state and how the results are calculated from it.
 
 Add category filters later, once live search works on its own.
+
+## Working roadmap update — 16 December 2026
+
+The practical sequence evolved as the app developed: reusable components and search, then data modules (milestone 4), Supabase setup (milestone 5), and live database integration with service loading/error states (milestone 6). The earlier stage table remains historical. See [progress](PROGRESS.md) for verified and reported outcomes. Next, consider category filtering and individual service pages, then accessibility and responsive review. Supabase provides a database and API here, not an editorial headless CMS; Contensis integration remains a separate learning goal.

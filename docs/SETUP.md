@@ -48,3 +48,16 @@ npm run dev
 Open the URL printed by Vite. Save a change to `src/App.jsx` and check the browser to practise the edit-and-refresh cycle. Use Ctrl+C to stop the server. See the [command reference](REFERENCE.md) for linting, building and working with Git.
 
 The macOS versions above were verified locally. The Windows steps describe how to reproduce the setup and have not been run in this session.
+
+## Supabase connection (16 December 2026)
+
+The project now uses @supabase/supabase-js. npm ci installs the version recorded in package-lock.json. Create a file named .env.local beside package.json (not in src):
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+```
+
+Replace placeholders with the project's actual URL and publishable key. Restart Vite after changing environment variables. The VITE_ prefix exposes values to browser code: never use a secret or service_role key here. .env.local is ignored by the existing *.local rule. Verify with git check-ignore .env.local; recreate it separately on another machine. Database access is enforced by explicit grants and row-level security, not by hiding the publishable key.
+
+The existing Supabase project contains categories and services. See [reference](REFERENCE.md) for schema and access notes. No production database credentials are recorded in these docs.

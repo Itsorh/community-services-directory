@@ -1,12 +1,12 @@
 
 # Project progress
 
-Last updated: 2 December 2026
+Last updated: 16 December 2026
 
 ## Overall progress
 
-- Milestones completed: 1 of 14 (7%)
-- Current milestone: Milestone 2 — Make the website your own
+- Current working roadmap: Milestone 6 — Live database integration (implementation and learner testing complete; source commit pending)
+- The original 14-item checklist below is retained as a historical roadmap, not a current completion percentage.
 - Project status: In development
 
 ## Milestone 1 — Get a website running
@@ -55,35 +55,35 @@ Initial commit: `acec768`
 
 ## Milestone 2 — Make the website your own
 
-**Status: In progress — 4 of 8 challenges (50%).**
+**Status: In progress — 6 of 8 challenges (75%).**
 
 - [x] 2.1 — Remove the Vite starter content
 - [ ] 2.2 — Understand how React renders the application
 - [x] 2.3 — Create a basic directory homepage
 - [x] 2.4 — Explore JSX syntax
 - [x] 2.5 — Establish global styles and colours
-- [ ] 2.6 — Create the first custom React component
-- [ ] 2.7 — Build a reusable header and footer
+- [x] 2.6 — Create the first custom React component
+- [x] 2.7 — Build a reusable header and footer
 - [ ] 2.8 — Make the layout responsive
 
 ### Homepage styling checkpoint
 
 Desktop homepage styling is complete. The learner reviewed their screenshot and chose wide, rounded category tiles with icons beside the labels. The page has a Derbyshire-branded header, a pale blue search panel and a full-width deep-purple footer. ESLint passed on 2 December 2026.
 
-The mobile layout check is still open. The header and footer are currently in `App.jsx`, with component extraction and live search still ahead.
+The mobile layout and explicit render-entry-point checks remain unverified. Header and footer have since been extracted; live search is implemented.
 
-## Overall milestone checklist
+## Original milestone checklist (historical numbering)
 
 - [x] 1. Get a website running
 - [ ] 2. Make the website your own
-- [ ] 3. Create reusable service cards
-- [ ] 4. Populate the directory with service data
-- [ ] 5. Implement search functionality
+- [x] 3. Create reusable service cards
+- [x] 4. Populate the directory with service data
+- [x] 5. Implement search functionality
 - [ ] 6. Add interactive category filters
 - [ ] 7. Create individual service pages
-- [ ] 8. Retrieve services from an API
+- [x] 8. Retrieve services from an API
 - [ ] 9. Integrate a headless CMS
-- [ ] 10. Handle errors and loading states
+- [x] 10. Handle errors and loading states (services; categories remain a follow-up)
 - [ ] 11. Improve accessibility and usability
 - [ ] 12. Test and optimise the application
 - [ ] 13. Publish the directory online
@@ -91,13 +91,13 @@ The mobile layout check is still open. The header and footer are currently in `A
 
 ## Next actions
 
-1. Check the styled homepage at 390px and 320px, then resize to desktop.
-2. Trace how `main.jsx` renders `App`, then extract the header or footer as a first reusable component.
-3. Render fictional service listings before adding live filtering.
+1. Disable request blocking, verify normal operation and commit/push the local application changes.
+2. Review category navigation/filtering: links exist but destination behaviour is not yet implemented.
+3. Revisit responsive layout, input labelling, keyboard focus and category error handling.
 
 ## Blockers
 
-No known development blockers.
+No reported application blockers. Latest local source changes have not been independently inspected; tests are learner-reported.
 
 ## Documentation routine
 
@@ -118,3 +118,28 @@ At the end of each development session:
 - [Technical reference](REFERENCE.md)
 - [Development backlog](BACKLOG.md)
 - [Pocket learning](POCKET_LEARNING.md)
+
+## Current session milestones (working numbering)
+
+- [x] Milestone 3 — Reusable components and live search foundations
+- [x] Milestone 4 — Data modules, imports and exports
+- [x] Milestone 5 — Supabase project, relational tables, seed data, read permissions, RLS and frontend client
+- [ ] Milestone 6 — Live database integration (12 of 13 tasks including this documentation update; code push pending)
+
+### Milestone 6 checklist
+
+- [x] Retrieve live categories
+- [x] Dynamically assign category icons
+- [x] Retrieve live services
+- [x] Retrieve related category data
+- [x] Search live records
+- [x] Update ServiceCard
+- [x] Implement service loading state
+- [x] Implement service error handling
+- [x] Remove redundant static data
+- [x] Functionality tests and ESLint (learner reported)
+- [x] Simulated network failure and loading (learner observed loading then error)
+- [x] Update learning documentation
+- [ ] Commit and push local application changes
+
+Do not confuse the current session numbering with the original 14-item roadmap. Responsive checks and category filters remain open.

@@ -16,3 +16,19 @@
 - **Next check.** Try the actual homepage at 390px and 320px and see which elements need to wrap or stack.
 
 For a future entry, write the change you tried, what you observed, and one question or idea to follow up.
+
+## 16 December 2026 — Components, data and live database integration
+
+- Revisited reusable SiteHeader, SiteFooter, CategoryTile and ServiceCard components, props and stable list keys. Extracted local service and category arrays into modules, practising default versus named exports and module scope.
+- Created a dedicated Supabase project with categories and services tables. A service belongs to a category through a foreign key. Public visitors can read categories and published services only; RLS and explicit SELECT grants control access.
+- Installed the pinned Supabase client and configured the URL and publishable key in ignored .env.local. Moved the client module to src/lib/supabase.js; fixed an undefined URL by checking environment configuration.
+- Learned that an async function returns a Promise. Await pauses that function until the response arrives, not the whole interface. Destructuring extracts the response properties data and error; aliases use data: data1, not data1 alone.
+- Used useEffect with an empty dependency array for initial data retrieval, and useState to store arrays. An effect without a dependency array runs after each committed render; [query] reruns when query changes. Development Strict Mode can repeat initial effects.
+- Connected database icon strings to actual Lucide components using iconMap. Debugged undefined icons and used console.table to inspect names and mappings.
+- Replaced static services with liveServices. Selected nested categories(name, slug) through the foreign key and updated filtering and ServiceCard to use the related category. Fixed a typo (date instead of data); the console's Array(0) prototype was not the returned array's length.
+- Practised Boolean state (loading starts true), string state (error starts ''), array state (records start []), truthiness and logical NOT. Combined three conditions independently to prevent misleading no-results messages.
+- Used role="status" for loading and role="alert" for error feedback. Removed unused static modules after checking references and combined React imports.
+- Learner reported normal functionality tests and ESLint complete. Chrome DevTools request blocking demonstrated loading followed by the custom error message. Restore request blocking and verify normal operation before final commit.
+- The current implementation handles returned API errors. A future refinement is try/catch/finally for thrown exceptions, cancellation/cleanup, category-specific loading/error feedback, and a permanently mounted live region for more robust screen-reader announcements.
+
+See [technical reference](REFERENCE.md) for worked examples and [pocket learning](POCKET_LEARNING.md) for revision.
