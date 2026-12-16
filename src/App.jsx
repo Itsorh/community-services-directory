@@ -1,12 +1,10 @@
 import { Users, HandHeart, HeartPulse, CalendarDays } from 'lucide-react'
-import { useState } from 'react'
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
 import CategoryTile from './CategoryTile'
 import ServiceCard from './ServiceCard'
-import services from './data/services'
 import { supabase } from './lib/supabase'
 
 const iconMap = {
@@ -20,10 +18,13 @@ function App() {
   const siteName = 'Derbyshire Directory'
   const [query, setQuery] = useState('')
   const [liveCategories, setLiveCategories] = useState([])
+  const [liveServices, setLiveServices] = useState([])
+  const [servicesLoading, setServicesLoading] = useState(true)
+  const [servicesError, setServicesError] = useState('')
   const searchTerm = query.trim().toLowerCase()
-  const matchingServices = services.filter((service) =>
+  const matchingServices = liveServices.filter((service) =>
     service.name.toLowerCase().includes(searchTerm) ||
-    service.category.toLowerCase().includes(searchTerm) ||
+    service.categories?.name?.toLowerCase().includes(searchTerm) ||
     service.description.toLowerCase().includes(searchTerm)
   )
   
@@ -44,6 +45,26 @@ useEffect(() => {
   getCategories()
 }, [])
 
+useEffect(() => {
+  async function getServices() {
+    const { data, error } = await supabase
+    .from('services')
+    .select ('*, categories(name, slug)')
+
+    setServicesLoading(false)
+
+    if (error) {
+      console.error(error)
+      setServicesError('Unable to load services. Please try again later.')
+      return 
+    }
+
+    setLiveServices(data)
+  }
+
+  getServices()
+}, [])
+
 console.table(
   liveCategories.map(category => ({
     name: category.name,
@@ -51,6 +72,8 @@ console.table(
     iconFound: Boolean(iconMap[category.icon])
   }))
 )
+
+console.log('Live services:', liveServices)
 
   return (
     <>
@@ -74,8 +97,16 @@ console.table(
         <section className="search-section">
           <div className="page-container">
             <h2>Search Results</h2>
-            {matchingServices.length === 0 && (
+            {servicesLoading && (
+              <p role="status">Loading Services ...</p>
+            )}
+
+            {!servicesLoading && !servicesError && matchingServices.length === 0 && (
               <p>No services match your search. Try a different word.</p>
+            )}
+
+            {servicesError && (
+              <p role="alert">{servicesError}</p>
             )}
             <ul>
               {matchingServices.map((service) => (
