@@ -1,15 +1,25 @@
+import { Users, HandHeart, HeartPulse, CalendarDays } from 'lucide-react'
 import { useState } from 'react'
+import { useEffect } from 'react'
 import './App.css'
 import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
 import CategoryTile from './CategoryTile'
 import ServiceCard from './ServiceCard'
 import services from './data/services'
-import { categories } from './data/categories'
+import { supabase } from './lib/supabase'
 
+const iconMap = {
+  Users: Users,
+  HandHeart: HandHeart,
+  HeartPulse: HeartPulse,
+  CalendarDays: CalendarDays
+}
+  
 function App() {
   const siteName = 'Derbyshire Directory'
   const [query, setQuery] = useState('')
+  const [liveCategories, setLiveCategories] = useState([])
   const searchTerm = query.trim().toLowerCase()
   const matchingServices = services.filter((service) =>
     service.name.toLowerCase().includes(searchTerm) ||
@@ -17,6 +27,31 @@ function App() {
     service.description.toLowerCase().includes(searchTerm)
   )
   
+useEffect(() => {
+  async function getCategories() {
+    const { data, error } = await supabase
+    .from('categories')
+    .select ('*')
+
+  if (error) {
+    console.error(error)
+    return
+  }
+
+  setLiveCategories(data)
+  }
+  
+  getCategories()
+}, [])
+
+console.table(
+  liveCategories.map(category => ({
+    name: category.name,
+    icon: category.icon,
+    iconFound: Boolean(iconMap[category.icon])
+  }))
+)
+
   return (
     <>
       <SiteHeader siteName={siteName} />
@@ -55,12 +90,12 @@ function App() {
           <div className="page-container">
             <h2>Browse by category</h2>
             <ul className="category-grid">
-            {categories.map((category) => (
+            {liveCategories.map((category) => (
               <CategoryTile
                 key={category.id}
-                label={category.label}
-                href={category.href}
-                Icon={category.Icon}
+                label={category.name}
+                href={'/services?category=' + category.slug}
+                Icon={iconMap[category.icon]}
               />
             ))}
             </ul>
