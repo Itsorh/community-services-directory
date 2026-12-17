@@ -125,7 +125,7 @@ console.log('Live services:', liveServices)
               <CategoryTile
                 key={category.id}
                 label={category.name}
-                href={'/services?category=' + category.slug}
+                href={import.meta.env.BASE_URL + 'services?category=' + category.slug}
                 Icon={iconMap[category.icon]}
               />
             ))}
