@@ -8,10 +8,6 @@ function SiteHeader({siteName}) {
           <img src={logo} alt={`${siteName} logo`} className="site-logo" />
           </div>
 
-          <div className="site-title">
-          <a href={import.meta.env.BASE_URL}>{siteName}</a>
-          </div>
-
           <button type="button" className="menu-button">
             Menu
             <span aria-hidden="true">☰</span>
