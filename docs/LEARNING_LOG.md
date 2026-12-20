@@ -32,3 +32,25 @@ For a future entry, write the change you tried, what you observed, and one quest
 - The current implementation handles returned API errors. A future refinement is try/catch/finally for thrown exceptions, cancellation/cleanup, category-specific loading/error feedback, and a permanently mounted live region for more robust screen-reader announcements.
 
 See [technical reference](REFERENCE.md) for worked examples and [pocket learning](POCKET_LEARNING.md) for revision.
+
+## 17–18 December — Deployment, devices and homepage design
+
+- Switched GitHub Pages from publishing the source branch to a GitHub Actions build of Vite's dist folder. A raw /src/main.jsx request had produced a 404; the compiled deployment resolved this.
+- Configured Vite's repository base, Actions variables for the Supabase URL/publishable key and imported logo assets rather than relying on root-relative source paths.
+- Practised the Mac/Windows workflow: pull, npm ci, recreate ignored .env.local, restart Vite. Windows PATH refresh and the PowerShell npm.ps1 policy were separate issues; npm.cmd is an alternative. On macOS, angle brackets in npm's suggested command were placeholder notation, not characters to type.
+- Improved homepage with a photo hero, white rounded text panel and integrated search input/icon/button. CSS property names use US spelling (background-color, box-sizing).
+- Preserved live search and restored the JSX rendering matchingServices after accidentally removing it. The submit button prevents a reload and scrolls to results when a query exists.
+
+## 19–20 December — Milestone 7
+
+- Installed React Router (react-router-dom 7.18.8). Chose HashRouter for GitHub Pages; the hash route is client-side and avoids needing a server rewrite for a deep link. A future Contensis integration may use a different routing architecture; component, props and filtering skills transfer.
+- Independently researched HashRouter and learned the distinction between an API's TypeScript function signature and using an imported JSX component.
+- Extracted Hero, SearchForm, SearchResults and CategoryGrid; moved existing components into src/components and built HomePage in src/pages. Kept App's shared layout, state and fetches.
+- Passed query and setQuery to SearchForm. Calling the setter in the child updates state owned by App. Passed all eight homepage props through HomePage (prop drilling). Missing or misspelled props caused undefined errors; importing a component is not the same as passing data.
+- Removed accidentally destructured ServiceCard from SearchResults: it shadowed the imported component and caused an invalid element type error when matches rendered. CategoryTile is likewise imported directly where used.
+- Fixed asset import after moving SiteHeader (../assets/logo.svg); fixed inconsistent SearchForm filename casing by renaming and reloading VS Code. Linux CI is case-sensitive.
+- Defined / for HomePage and /services for ServicesPage. A URL path is not a component filename; a missing route produced a warning and only the shared layout rendered. Replaced category anchors with capitalised Link and its to attribute; removed the Vite base from router destinations.
+- useSearchParams inside ServicesPage retrieves the category slug. Filtered liveServices by service.categories?.slug, reused SearchResults with matchingServices={filteredServices}, and used .find() on liveCategories for the display name. The missing category array prop initially caused a .find() error.
+- Used a ternary to filter when a category exists or return the entire array otherwise. Added wildcard path * and NotFoundPage with a home link.
+- Recognised a missing ServicesPage import from lint independently, corrected misspelled props, and reported working results.
+- Verified on GitHub: milestone source commit f93b2ab and successful Pages workflow run #3. Next: individual service detail pages. Complete final lint and live-browser check list in PROGRESS.md.

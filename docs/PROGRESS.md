@@ -1,11 +1,11 @@
 
 # Project progress
 
-Last updated: 16 December 2026
+Last updated: 20 December 2026
 
 ## Overall progress
 
-- Current working roadmap: Milestone 6 — Live database integration (implementation and learner testing complete; source commit pending)
+- Current working roadmap: Milestone 7 — Routing and category browsing (implemented, committed and deployed; final manual checks remain)
 - The original 14-item checklist below is retained as a historical roadmap, not a current completion percentage.
 - Project status: In development
 
@@ -79,25 +79,26 @@ The mobile layout and explicit render-entry-point checks remain unverified. Head
 - [x] 3. Create reusable service cards
 - [x] 4. Populate the directory with service data
 - [x] 5. Implement search functionality
-- [ ] 6. Add interactive category filters
+- [x] 6. Add interactive category filters (category navigation; combined filters remain a follow-up)
 - [ ] 7. Create individual service pages
 - [x] 8. Retrieve services from an API
 - [ ] 9. Integrate a headless CMS
 - [x] 10. Handle errors and loading states (services; categories remain a follow-up)
 - [ ] 11. Improve accessibility and usability
 - [ ] 12. Test and optimise the application
-- [ ] 13. Publish the directory online
+- [x] 13. Publish the directory online
 - [ ] 14. Complete an independent development challenge
 
 ## Next actions
 
-1. Disable request blocking, verify normal operation and commit/push the local application changes.
-2. Review category navigation/filtering: links exist but destination behaviour is not yet implemented.
-3. Revisit responsive layout, input labelling, keyboard focus and category error handling.
+1. Pull this documentation update before starting the next session.
+2. Complete any remaining production browser checks below.
+3. Start Milestone 8: individual service pages using a dynamic route and useParams().
+4. Revisit responsive layout, keyboard focus, route-change announcements and category error handling.
 
 ## Blockers
 
-No reported application blockers. Latest local source changes have not been independently inspected; tests are learner-reported.
+No reported application blockers. Source routing and the successful deployment run have been verified on GitHub. Manual browser tests are learner-reported; a fresh comprehensive browser/accessibility test has not been performed.
 
 ## Documentation routine
 
@@ -124,7 +125,10 @@ At the end of each development session:
 - [x] Milestone 3 — Reusable components and live search foundations
 - [x] Milestone 4 — Data modules, imports and exports
 - [x] Milestone 5 — Supabase project, relational tables, seed data, read permissions, RLS and frontend client
-- [ ] Milestone 6 — Live database integration (12 of 13 tasks including this documentation update; code push pending)
+- [x] Milestone 6 — Live database integration
+- [x] Milestone 6.5 — GitHub Pages deployment and cross-platform workflow
+- [x] Milestone 7 — Routing and category browsing (core implementation complete)
+- [ ] Milestone 8 — Individual service pages
 
 ### Milestone 6 checklist
 
@@ -140,6 +144,40 @@ At the end of each development session:
 - [x] Functionality tests and ESLint (learner reported)
 - [x] Simulated network failure and loading (learner observed loading then error)
 - [x] Update learning documentation
-- [ ] Commit and push local application changes
+- [x] Commit and push local application changes
 
-Do not confuse the current session numbering with the original 14-item roadmap. Responsive checks and category filters remain open.
+Do not confuse the current session numbering with the original 14-item roadmap. Responsive checks and combined search/category filtering remain open.
+
+
+### Milestone 6.5 — Deploy and work across devices (17–19 December)
+
+- [x] Vite repository base and imported assets work on GitHub Pages.
+- [x] GitHub Actions builds dist and deploys it on pushes to main.
+- [x] Supply Supabase publishable client configuration through Actions repository variables.
+- [x] Reproduce local setup on Windows and return to macOS using Git and npm ci.
+
+### Milestone 7 — Routing and component architecture (19–20 December)
+
+- [x] Install pinned react-router-dom 7.18.8 and wrap App with HashRouter.
+- [x] Organise eight reusable components under src/components.
+- [x] Compose HomePage from Hero, SearchForm, SearchResults and CategoryGrid.
+- [x] Keep shared header/footer, state and data retrieval in App; pass props to pages.
+- [x] Define / and /services routes; use Link for category navigation.
+- [x] Read category with useSearchParams; filter by slug and reuse SearchResults.
+- [x] Find the category's display name and handle browsing without a category.
+- [x] Add wildcard NotFoundPage and home link.
+- [x] Commit and push source: [f93b2ab](https://github.com/Itsorh/community-services-directory/commit/f93b2aba62701fed4083b6a9dff26fec90afe637).
+- [x] Deployment workflow run [#3](https://github.com/Itsorh/community-services-directory/actions/runs/50682845810) completed successfully.
+- [x] Record learning and update documentation.
+
+The learner reported working category navigation, filtered results, browse-all and fallback implementation. The build succeeded in CI; the final separate local lint result was not reported.
+
+#### Remaining verification
+
+- [ ] Confirm final lint locally.
+- [ ] Test live GitHub Pages home, search and category links, refreshing deep links, back/forward, and the wildcard page's home link.
+- [ ] Review keyboard focus, screen-reader announcements on route changes and narrow layouts.
+
+### Milestone 8 — Next lesson
+
+Create an individual service detail page using a stable service ID, a dynamic route and useParams(). Reuse existing data, handle loading/error/missing records and display optional website details. Contact fields are a future data-model decision, not a requirement for the first exercise.

@@ -153,3 +153,106 @@ Use console.table to inspect arrays and console.error for technical errors. In C
 ### Git synchronisation
 
 Use git status, git diff and git diff --cached to review changes; never stage .env.local. Commit local code, then if documentation was committed remotely in the meantime, use git pull --rebase origin main and git push origin main. If a conflict appears, inspect it rather than force-pushing.
+
+## 19–20 December — Components and routing
+
+### Imports, props and scope
+
+```jsx
+// src/components/SearchResults.jsx
+import ServiceCard from './ServiceCard' // same folder
+
+// src/pages/HomePage.jsx
+import SearchResults from '../components/SearchResults' // go up to src
+```
+
+A named export uses braces on import; a default export does not. Match filename case exactly (Linux CI is case-sensitive). A component declared as a function must return its JSX. Import reusable components directly; pass values/functions through props instead of shadowing imported component names in the function parameters.
+
+```jsx
+<SearchForm query={query} setQuery={setQuery} searchTerm={searchTerm} />
+// Child receives:
+function SearchForm({ query, setQuery, searchTerm }) {
+  // input onChange={(event) => setQuery(event.target.value)}
+}
+```
+
+Left of = is the prop name; right is a JavaScript expression in braces. Names may differ: matchingServices={filteredServices}. App owns query and its setter; child calls setter, App re-renders and passes updated values. Prop drilling is passing props through intermediary components. A missing or mistyped prop can yield undefined; an empty array is a defined value with length 0.
+
+### Project layout
+
+```text
+src/
+  main.jsx                # StrictMode + HashRouter
+  App.jsx                 # state, fetching, header/main/routes/footer
+  App.css
+  index.css
+  assets/
+  lib/supabase.js
+  components/             # Hero, SiteHeader, SiteFooter, SearchForm,
+                          # SearchResults, CategoryGrid, CategoryTile, ServiceCard
+  pages/                  # HomePage, ServicesPage, NotFoundPage
+```
+
+### Router examples
+
+```jsx
+import { HashRouter } from 'react-router-dom'
+// main.jsx, within StrictMode:
+<HashRouter><App /></HashRouter>
+
+// App.jsx (illustrative; retain real page props):
+import { Routes, Route } from 'react-router-dom'
+<Routes>
+  <Route path="/" element={<HomePage />} />
+  <Route path="/services" element={<ServicesPage />} />
+  <Route path="*" element={<NotFoundPage />} />
+</Routes>
+```
+
+Route paths are logical URL paths, not filenames. The wildcard is a client-side fallback, not an HTTP 404 status. One shared main landmark wraps the routes. For in-app links, use Link:
+
+```jsx
+import { Link } from 'react-router-dom'
+<Link to={'/services?category=' + category.slug}>{category.name}</Link>
+<Link to="/">Return to homepage</Link>
+```
+
+With HashRouter the URL becomes /community-services-directory/#/services?category=children-and-families. Vite's BASE_URL still matters for hosting/assets but is not added to Link destinations. BrowserRouter uses ordinary paths and typically needs server fallback routing; HashRouter suits this static host. Contensis React Base can have its own routing/SSR requirements.
+
+### Find, filter and the ternary
+
+Inside ServicesPage, receive liveServices, liveCategories, servicesLoading and servicesError from App.
+
+```jsx
+const [searchParams] = useSearchParams()
+const selectedCategory = searchParams.get('category')
+const filteredServices = selectedCategory
+  ? liveServices.filter(service =>
+      service.categories?.slug === selectedCategory
+    )
+  : liveServices
+
+const category = liveCategories.find(category =>
+  category.slug === selectedCategory
+)
+```
+
+Import useSearchParams from react-router-dom and call it inside the component, not at module scope. get returns a string or null when absent. filter returns an array of all matches; find returns one matching object or undefined. The ternary condition ? trueValue : falseValue chooses one value. Optional chaining prevents reading properties from a nullish category.
+
+```jsx
+<h1>{category?.name || 'Browse services'}</h1>
+<SearchResults
+  servicesLoading={servicesLoading}
+  servicesError={servicesError}
+  matchingServices={filteredServices}
+/>
+```
+
+Current limitation: an unknown nonempty category slug produces zero matches and the generic heading; category-specific missing/loading feedback can be improved.
+
+### Debugging reminders
+
+- Cannot read properties of undefined (reading length/map/filter/find): trace the array prop from the owning component through every intermediate component.
+- Invalid element type: check named/default exports, capitalisation and whether a parameter shadows an imported component.
+- No routes matched location: check the logical path and route registration; the category query string is separate.
+- Vite cannot resolve import: check relative path, file existence and casing. VS Code Problems shows lint/diagnostics; M means modified and U means untracked in Git.

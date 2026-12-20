@@ -45,3 +45,35 @@ Try one question at a time before reading the answers.
 9. Relationship integrity, table-level permission, row-level visibility respectively.
 10. Browser code is visible; grants and RLS enforce access. A secret key bypasses RLS and must stay server-side.
 11. Block the services API URL in Chrome DevTools, refresh and search, then remove the block.
+
+## 20 December revision — Components and routing
+
+1. In query={query}, what does each side mean? Could the two names differ?
+2. A child calls setQuery. Who owns the state?
+3. Why import ServiceCard rather than include it as an unused prop of SearchResults?
+4. From pages/HomePage.jsx, what path imports components/Hero.jsx?
+5. Why might a capitalisation mismatch work on your Mac but fail in CI?
+6. What do HashRouter, Routes, Route and Link each do?
+7. In #/services?category=health, what is the route and what is the parameter?
+8. What does searchParams.get('category') return when it is absent?
+9. When would you use .find() rather than .filter()?
+10. Read selectedCategory ? filteredArray : liveServices aloud.
+11. Why might .length fail on a prop but work on []?
+12. What does path="*" do? Does it send an HTTP 404?
+13. After documentation is updated remotely, how do you sync your clean local copy?
+
+### Answers
+
+1. Prop name and value expression; yes.
+2. App, where useState was declared.
+3. An import makes the component available; a same-name prop can shadow it.
+4. ../components/Hero.
+5. Linux build filesystems are generally case-sensitive.
+6. Track hash navigation; choose a match; define path/element; navigate without full reload.
+7. /services and category=health.
+8. null.
+9. One category object versus an array of all matching services.
+10. If a category exists use the filtered array; otherwise all services.
+11. undefined has no length property; [] has length 0.
+12. Match otherwise unmatched client routes; no.
+13. git status, then git pull --ff-only origin main.

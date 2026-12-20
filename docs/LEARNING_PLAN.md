@@ -54,3 +54,15 @@ Add category filters later, once live search works on its own.
 ## Working roadmap update — 16 December 2026
 
 The practical sequence evolved as the app developed: reusable components and search, then data modules (milestone 4), Supabase setup (milestone 5), and live database integration with service loading/error states (milestone 6). The earlier stage table remains historical. See [progress](PROGRESS.md) for verified and reported outcomes. Next, consider category filtering and individual service pages, then accessibility and responsive review. Supabase provides a database and API here, not an editorial headless CMS; Contensis integration remains a separate learning goal.
+
+## Working roadmap update — 20 December 2026
+
+| Milestone | Status / purpose |
+| --- | --- |
+| 6 | Live Supabase data and service feedback — complete |
+| 6.5 | GitHub Pages deployment and Mac/Windows workflow — complete |
+| 7 | Component refactor, client-side routing, URL category filters and fallback page — implemented and deployed; final manual checks remain |
+| 8 | Individual service pages: dynamic route, useParams, matching a stable ID, optional website and missing/loading/error states — next |
+| Later | Shared search/category controls, navigation/accessibility and responsive checks, fetching/data-model improvements, Contensis exploration |
+
+Continue using small independent tasks and hints before worked examples. Prefer free tools and flag possible costs before adding hosting, paid services, APIs or database features. No paid extension is needed for Milestone 8 using existing data.

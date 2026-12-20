@@ -47,7 +47,7 @@ npm run dev
 
 Open the URL printed by Vite. Save a change to `src/App.jsx` and check the browser to practise the edit-and-refresh cycle. Use Ctrl+C to stop the server. See the [command reference](REFERENCE.md) for linting, building and working with Git.
 
-The macOS versions above were verified locally. The Windows steps describe how to reproduce the setup and have not been run in this session.
+The macOS versions above were verified locally in November. Windows setup and return to macOS were subsequently completed by the learner in December.
 
 ## Supabase connection (16 December 2026)
 
@@ -61,3 +61,51 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 Replace placeholders with the project's actual URL and publishable key. Restart Vite after changing environment variables. The VITE_ prefix exposes values to browser code: never use a secret or service_role key here. .env.local is ignored by the existing *.local rule. Verify with git check-ignore .env.local; recreate it separately on another machine. Database access is enforced by explicit grants and row-level security, not by hiding the publishable key.
 
 The existing Supabase project contains categories and services. See [reference](REFERENCE.md) for schema and access notes. No production database credentials are recorded in these docs.
+
+
+## GitHub Pages deployment (verified 20 December 2026)
+
+Live URL: https://itsorh.github.io/community-services-directory/
+
+- Settings → Pages: source GitHub Actions, not a raw source branch. The Vite build output is dist; do not commit dist or serve src/main.jsx directly.
+- Vite base is the repository path (/community-services-directory/). Imported images are resolved by Vite.
+- Settings → Secrets and variables → Actions → Variables: VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (public client configuration only; never a secret/service_role key).
+- .github/workflows/deploy.yml triggers on main pushes or manual dispatch. It runs on Ubuntu with Node 26, npm ci, npm run build (with those variables), uploads dist and deploys to Pages. The current workflow does not run lint automatically.
+- HashRouter handles logical paths after #; a category deep link looks like /community-services-directory/#/services?category=children-and-families. Don't add the repository prefix to React Router Link destinations.
+- Check GitHub Actions for the deployment status, then visit the live URL. One successful deployment verified for milestone 7 (run #3; source f93b2ab). Docs-only pushes also trigger the existing workflow.
+- No new paid service was added in this milestone; flag usage limits and possible charges before adding one.
+
+## Moving between Mac and Windows
+
+At the start of a session, from the project directory:
+
+```sh
+git status
+git pull --ff-only origin main
+npm ci
+npm run dev
+```
+
+Pull only when your working tree is clean, or commit/reconcile your work first. Each device needs its own ignored .env.local; check it is beside package.json and restart Vite after edits. Use the exact localhost URL shown by Vite (the repository base may be present).
+
+At the end:
+
+```sh
+npm run lint
+npm run build
+git status
+git diff
+git add .
+git diff --cached
+git commit -m "Describe the completed change"
+git push origin main
+```
+
+Review all staged content; never commit .env.local, credentials or node_modules. If documentation has been committed remotely while you were working, reconcile the remote changes (e.g. git pull --rebase origin main after committing locally) and resolve conflicts before pushing; never force-push to fix a routine divergence.
+
+### Troubleshooting
+
+- Windows: node/npm not recognised after install — restart VS Code/terminal for updated PATH, verify node --version and npm --version. If PowerShell blocks npm.ps1, use npm.cmd.
+- macOS: npm ci restores pinned versions across devices. npm funding notices are optional; fsevents is macOS-specific and install-script warnings should be reviewed before approving. Angle brackets in a command example denote placeholders.
+- Supabase URL required — check the exact .env.local filename, variable spelling and restart Vite. Do not paste credentials into chat.
+- Imports after moving components — use VS Code move support, but verify relative asset paths and exact filename case manually.

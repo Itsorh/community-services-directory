@@ -1,6 +1,10 @@
 # Community Services Directory
 
-A hands-on React learning project for building a directory that helps people find local support and services. The React + Vite directory now has reusable components, live search and a Supabase-backed service and category catalogue (local implementation tested on 16 December 2026; application commit pending at the time of documentation).
+A hands-on React learning project for building a directory that helps people find local support and services. The React + Vite directory now has reusable components, live search and a Supabase-backed service and category catalogue. It now supports client-side routing, category browsing and a fallback page.
+
+## Live directory
+
+[Open Derbyshire Directory](https://itsorh.github.io/community-services-directory/). GitHub Pages builds and deploys on pushes to `main`. See [Setup](docs/SETUP.md) for the deployment and Mac/Windows workflow.
 
 ## Run locally
 
