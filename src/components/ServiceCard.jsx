@@ -1,4 +1,4 @@
-function ServiceCard({ service }) {
+export default function ServiceCard({ service }) {
     return (
         <li className="service-card">
                 <h3>{service.name}</h3>
@@ -7,5 +7,3 @@ function ServiceCard({ service }) {
         </li>
     )   
 }
-
-export default ServiceCard

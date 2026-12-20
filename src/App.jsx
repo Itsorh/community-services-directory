@@ -1,19 +1,12 @@
-import { Users, HandHeart, HeartPulse, CalendarDays, Search } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import './App.css'
-import SiteFooter from './SiteFooter'
-import SiteHeader from './SiteHeader'
-import CategoryTile from './CategoryTile'
-import ServiceCard from './ServiceCard'
+import SiteFooter from './components/SiteFooter'
+import SiteHeader from './components/SiteHeader'
 import { supabase } from './lib/supabase'
-
-// Category icons
-const iconMap = {
-  Users: Users,
-  HandHeart: HandHeart,
-  HeartPulse: HeartPulse,
-  CalendarDays: CalendarDays
-}
+import HomePage from './pages/HomePage'
+import ServicesPage from './pages/ServicesPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   const siteName = 'Derbyshire Directory'
@@ -73,15 +66,6 @@ function App() {
     getServices()
   }, [])
 
-  // Debugging
-  console.table(
-    liveCategories.map(category => ({
-      name: category.name,
-      icon: category.icon,
-      iconFound: Boolean(iconMap[category.icon])
-    }))
-  )
-
   console.log('Live services:', liveServices)
   console.log('Search query:', query)
   console.log('Search term:', searchTerm)
@@ -89,146 +73,18 @@ function App() {
 
   return (
     <>
+      {/* Site header*/}
+
       <SiteHeader siteName={siteName} />
 
-      <main>
-
-        {/* Hero section */}
-
-        <section className="hero">
-          <div className="page-container-hero">
-            <div className="site-title">
-              <h1>
-                <a href={import.meta.env.BASE_URL}>
-                  Search the {siteName}
-                </a>
-              </h1>
-
-              <p>
-                Discover services, support and activities in your local
-                community. Whether you're looking for support for yourself,
-                a family member or someone you care for, the Derbyshire
-                Directory is here to help you find what you need.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Search form */}
-
-        <section className="search-section">
-          <div className="page-container search-form-container">
-            <form
-              role="search"
-              aria-label="Derbyshire Directory"
-              onSubmit={(event) => {
-                event.preventDefault()
-
-                if (searchTerm !== '') {
-                  document
-                    .getElementById('search-results')
-                    ?.scrollIntoView()
-                }
-              }}
-            >
-              <div className="search-box">
-
-                <label className="visually-hidden" htmlFor="search">
-                  Search for services
-                </label>
-
-                <Search size={20} aria-hidden="true" />
-
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  type="search"
-                  id="search"
-                  name="search"
-                  placeholder="Search for services"
-                />
-
-                <button type="submit">Search</button>
-
-              </div>
-            </form>
-          </div>
-        </section>
-
-        {/* Search results */}
-
-        {searchTerm !== '' && (
-          <section className="search-section" id="search-results">
-            <div className="page-container">
-
-              <h2>Search Results</h2>
-
-              {/* Loading message */}
-
-              {servicesLoading && (
-                <p role="status">Loading services...</p>
-              )}
-
-              {/* Error message */}
-
-              {servicesError && (
-                <p role="alert">{servicesError}</p>
-              )}
-
-              {/* No results message */}
-
-              {!servicesLoading &&
-                !servicesError &&
-                matchingServices.length === 0 && (
-                  <p>
-                    No services match your search. Try a different word.
-                  </p>
-                )}
-
-              {/* Display matching service cards */}
-
-              {!servicesLoading &&
-                !servicesError &&
-                matchingServices.length > 0 && (
-                  <ul>
-                    {matchingServices.map((service) => (
-                      <ServiceCard
-                        key={service.id}
-                        service={service}
-                      />
-                    ))}
-                  </ul>
-                )}
-
-            </div>
-          </section>
-        )}
-
-        {/* Browse by category */}
-
-        <section>
-          <div className="page-container">
-            <h2>Browse by category</h2>
-
-            <ul className="category-grid">
-              {liveCategories.map((category) => (
-                <CategoryTile
-                  key={category.id}
-                  label={category.name}
-                  href={
-                    import.meta.env.BASE_URL +
-                    'services?category=' +
-                    category.slug
-                  }
-                  Icon={iconMap[category.icon]}
-                />
-              ))}
-            </ul>
-          </div>
-        </section>
-
-      </main>
-
+      {/* HomePage*/}
+    <main>
+      <Routes>
+      <Route path="/" element={<HomePage searchTerm={searchTerm} setQuery={setQuery} servicesLoading={servicesLoading} servicesError={servicesError} matchingServices={matchingServices} liveCategories={liveCategories} siteName={siteName} query={query} />} />
+      <Route path='/services' element={<ServicesPage liveCategories={liveCategories} liveServices={liveServices} servicesLoading={servicesLoading} servicesError={servicesError}/>} />
+      <Route path="*" element={<NotFoundPage />}/>
+      </Routes>
+    </main>
       {/* Site footer */}
 
       <SiteFooter siteName={siteName} />

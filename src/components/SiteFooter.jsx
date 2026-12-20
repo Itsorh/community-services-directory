@@ -1,4 +1,4 @@
-function SiteFooter({siteName}) {
+export default function SiteFooter({siteName}) {
   return (
     <footer className="site-footer">
       <section className="page-container-footer">
@@ -17,5 +17,3 @@ function SiteFooter({siteName}) {
     </footer>
   )
 }
-
-export default SiteFooter

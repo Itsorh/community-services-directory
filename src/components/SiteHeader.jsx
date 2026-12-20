@@ -1,15 +1,15 @@
-import logo from './assets/logo.svg'
-function SiteHeader({siteName}) {
+import logo from '../assets/logo.svg'
+export default function SiteHeader({siteName}) {
   return (
     <header className="page-container site-header">
         <div className="site-branding">
 
           <div className="site-logo-container">
-          <img src={logo} alt={`${siteName} logo`} className="site-logo" />
+          <img href='../pages/HomePage' src={logo} alt={`${siteName} logo`} className="site-logo" />
           </div>
 
           <button type="button" className="menu-button">
-            Menu
+            <span className="menu-label">Menu</span>
             <span aria-hidden="true">☰</span>
           </button>
         
@@ -17,5 +17,3 @@ function SiteHeader({siteName}) {
     </header>
     )
 }
-
-export default SiteHeader
