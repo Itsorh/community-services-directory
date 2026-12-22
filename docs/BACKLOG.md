@@ -26,7 +26,7 @@ Local service modelling, cards and live search have been implemented; the earlie
 | Deployment and independent challenge | Reproduce setup on Windows, build, deploy and independently implement a feature. |
 
 
-## Current priorities — 20 December 2026
+## Historical priorities — 20 December 2026
 
 | Priority | Success check |
 | --- | --- |
@@ -37,3 +37,17 @@ Local service modelling, cards and live search have been implemented; the earlie
 | Accessibility and responsive design | Test 320px/390px, visible focus and announcements; check semantic landmarks and image/text contrast. |
 | More robust data handling | Category loading/error state, unknown slugs and icons, thrown errors and retry/cleanup. |
 | Content management and scale | Review service contact fields, pagination and Contensis editorial workflow before implementation; warn about any potential charges first. |
+
+## Current priorities — 22 December 2026
+
+| Priority | Success check |
+| --- | --- |
+| Next: preview and full results | Limit homepage matches, show total and link to encoded query; reuse ServicesPage for both search and category entry points. |
+| Shared text and category logic | Search result counts agree across pages; q and category compose and survive a refresh. |
+| Interactive filters and sorting | Reflect URL state, clear/reset, A–Z sorting, meaningful result count and no matches. Start with existing categories; confirm further filter data requirements before adding fields. |
+| Individual service details | Stable ID route, useParams, loading/error/missing record and optional website; access from either results view. |
+| Pagination and scale | Combine filtering, sorting and pagination correctly; decide on server-side queries based on catalogue size and platform limits. |
+| Accessibility, navigation and responsive design | Keyboard focus, route announcements, labelled filters, Menu, page titles and 320px/390px checks; test each feature as it is built. |
+| Data and content management | Category error handling, data fields, authorised editorial workflows and Contensis transfer. Warn about costs before introducing new services. |
+
+The design is inspired by familiar faceted search layouts, not a request to copy an existing website. Use our existing Derbyshire Directory design language.

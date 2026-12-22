@@ -66,3 +66,31 @@ The practical sequence evolved as the app developed: reusable components and sea
 | Later | Shared search/category controls, navigation/accessibility and responsive checks, fetching/data-model improvements, Contensis exploration |
 
 Continue using small independent tasks and hints before worked examples. Prefer free tools and flag possible costs before adding hosting, paid services, APIs or database features. No paid extension is needed for Milestone 8 using existing data.
+
+## Revised working roadmap — 22 December 2026
+
+This supersedes the next-lesson order above. The learner wants a limited live-search preview on the homepage and a single full results page, accessible through both search and category tiles. The existing ServicesPage is that page; do not create a duplicate results route.
+
+### Target user journeys
+
+- Home: live matching service preview while typing, initially up to three cards (a configurable starting point).
+- View all results: show the total number of matches and link to /services?q=... with the original search text safely URL-encoded. Proposed: submit/Enter from the homepage also navigates to the full results, rather than only scrolling.
+- Category tile: /services?category=... opens the same results page with the relevant filter preselected.
+- Full results: /services shows all services; /services?q=family&category=children-and-families combines text search and category. Filters update the URL, so refreshing, bookmarking and browser history retain meaningful state. Start with one category selection; multiple selections can be added if needed.
+- Individual details: /services/:id remains planned, using the same cards and a stable ID.
+
+### Active milestone sequence
+
+| Milestone | Lesson sequence and observable result |
+| --- | --- |
+| 8 — Search preview and full results | Practise slice, full match count, safe URL construction, Link and useSearchParams; extract a shared pure text-matching helper so both pages use the same logic. The full page reads q and category, combines them, displays all matches and supports no-query browse-all. Reuse SearchResults and ServiceCard. |
+| 9 — Results filters and sorting | Build labelled, keyboard-accessible category controls; update query parameters without discarding unrelated filters; add clear filters and result count; sort A–Z/Z–A; decide further filters based on real user needs and available data. Responsive filter layout and meaningful empty/invalid-category feedback. |
+| 10 — Individual service pages | Dynamic route /services/:id, useParams, stable ID comparison, loading/error/missing-record states, optional external website link; keep navigation back to results useful. |
+| 11 — Pagination and scale | Learn pagination after combined filters and sorting; assess whether to move filtering/paging into Supabase before growing the catalogue beyond the API's returned dataset. Evaluate indexes and request patterns only when needed. |
+| 12 — Accessibility and responsive review | Consolidate keyboard, focus, route announcements, live regions, contrast, small-screen and browser history tests; accessibility is practised throughout. |
+| 13 — Content management and administration | Agree data requirements, safe editorial permissions, and content workflow before building administration or adding fields. |
+| 14 — Contensis transfer | Map reusable React skills to the actual work platform, its content types, Delivery API and routing/deployment conventions. |
+
+Reuse existing App data fetching, HashRouter, HomePage, ServicesPage, SearchForm, SearchResults, CategoryGrid and ServiceCard. Do not rebuild a separate category results page or add a new database table simply for the preview. Keep filter logic reusable rather than duplicating it across pages. Initial preview and filters work on existing loaded records; location, age, eligibility and other filters are examples only until the underlying data is defined. No new paid package or service is required for milestones 8–10; assess limits and potential costs before expanding the data model or server-side search.
+
+The actual React implementation is still a hands-on learner exercise. The revised roadmap is a plan, not a claim that these features already exist.

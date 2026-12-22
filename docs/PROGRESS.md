@@ -1,7 +1,7 @@
 
 # Project progress
 
-Last updated: 20 December 2026
+Last updated: 22 December 2026
 
 ## Overall progress
 
@@ -93,7 +93,7 @@ The mobile layout and explicit render-entry-point checks remain unverified. Head
 
 1. Pull this documentation update before starting the next session.
 2. Complete any remaining production browser checks below.
-3. Start Milestone 8: individual service pages using a dynamic route and useParams().
+3. Start revised Milestone 8: homepage search preview and a unified full results page. See LEARNING_PLAN.md.
 4. Revisit responsive layout, keyboard focus, route-change announcements and category error handling.
 
 ## Blockers
@@ -128,7 +128,9 @@ At the end of each development session:
 - [x] Milestone 6 — Live database integration
 - [x] Milestone 6.5 — GitHub Pages deployment and cross-platform workflow
 - [x] Milestone 7 — Routing and category browsing (core implementation complete)
-- [ ] Milestone 8 — Individual service pages
+- [ ] Milestone 8 — Homepage search preview and full results page
+- [ ] Milestone 9 — Interactive filters and sorting
+- [ ] Milestone 10 — Individual service pages
 
 ### Milestone 6 checklist
 
@@ -178,6 +180,16 @@ The learner reported working category navigation, filtered results, browse-all a
 - [ ] Test live GitHub Pages home, search and category links, refreshing deep links, back/forward, and the wildcard page's home link.
 - [ ] Review keyboard focus, screen-reader announcements on route changes and narrow layouts.
 
-### Milestone 8 — Next lesson
+### Milestone 8 — Search preview and full results page (next)
 
-Create an individual service detail page using a stable service ID, a dynamic route and useParams(). Reuse existing data, handle loading/error/missing records and display optional website details. Contact fields are a future data-model decision, not a requirement for the first exercise.
+Scope revised 22 December after the learner described their intended directory experience. Milestone 7 remains complete, with manual verification still outstanding.
+
+- [ ] Limit homepage preview (proposed initial limit: three) without losing the full match count.
+- [ ] Add View all N results link with URL-encoded q.
+- [ ] Make homepage submit/Enter navigate to the results page (proposed).
+- [ ] Read q in existing ServicesPage using useSearchParams.
+- [ ] Reuse shared text filtering and combine with the existing category parameter.
+- [ ] Verify search-only, category-only, combined, browse-all, zero-results, refresh and browser history.
+- [ ] Run lint/build, commit and deploy.
+
+Milestone 9 adds interactive category filtering, clearing, sorting and accessible responsive results layout. Milestone 10 retains the planned individual service detail page (dynamic route/useParams, existing data and appropriate feedback). No application changes have been made by this roadmap update.
