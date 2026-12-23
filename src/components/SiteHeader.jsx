@@ -5,7 +5,7 @@ export default function SiteHeader({siteName}) {
         <div className="site-branding">
 
           <div className="site-logo-container">
-          <img href='../pages/HomePage' src={logo} alt={`${siteName} logo`} className="site-logo" />
+          <img src={logo} alt={`${siteName} logo`} className="site-logo" />
           </div>
 
           <button type="button" className="menu-button">

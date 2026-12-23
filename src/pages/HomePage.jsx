@@ -1,24 +1,17 @@
 import Hero from '../components/Hero'
-import SearchForm from '../components/SearchForm'
-import SearchResults from '../components/SearchResults'
 import CategoryGrid from '../components/CategoryGrid'
+import SearchPanel from '../components/SearchPanel'
 
-export default function HomePage({searchTerm, setQuery, servicesLoading, servicesError, matchingServices, liveCategories, siteName, query}) {
+export default function HomePage({searchTerm, setQuery, servicesLoading, servicesError, matchingServices, liveCategories, siteName, query, totalResults}) {
 return (
     <>
     {/* Hero section */}
 
     <Hero siteName={siteName}/>
 
-    {/* Search form */}
+    {/* Search Panel */}
 
-    <SearchForm setQuery={setQuery} query={query} searchTerm={searchTerm}/>
-
-    {/* Search results */}
-
-    {searchTerm !== '' && (
-        <SearchResults servicesLoading={servicesLoading} servicesError={servicesError} matchingServices={matchingServices}/>
-        )}
+    <SearchPanel searchTerm={searchTerm} setQuery={setQuery} servicesLoading={servicesLoading} servicesError={servicesError} matchingServices={matchingServices} query={query} totalResults={totalResults}/>
 
     {/* Browse by category */}
 

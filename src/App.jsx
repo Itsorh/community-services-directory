@@ -9,30 +9,82 @@ import ServicesPage from './pages/ServicesPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
-  const siteName = 'Derbyshire Directory'
+  const siteName = 'Derbyshire Childrens Services Directory'
 
   // Application state
   const [query, setQuery] = useState('')
+  const [debouncedQuery, setDebouncedQuery] = useState('')
   const [liveCategories, setLiveCategories] = useState([])
-  const [liveServices, setLiveServices] = useState([])
-  const [servicesLoading, setServicesLoading] = useState(true)
-  const [servicesError, setServicesError] = useState('')
+  const [previewServices, setPreviewServices] = useState([])
+  const [previewLoading, setPreviewLoading] = useState(false)
+  const [previewError, setPreviewError] = useState('')
+  const [previewCount, setPreviewCount] = useState(0)
 
   // Search and filter services
-  const searchTerm = query.trim().toLowerCase()
+  const searchTerm = debouncedQuery.trim().toLowerCase()
 
-  const matchingServices = liveServices.filter((service) =>
-    service.name.toLowerCase().includes(searchTerm) ||
-    service.categories?.name?.toLowerCase().includes(searchTerm) ||
-    service.description.toLowerCase().includes(searchTerm)
-  )
+  useEffect(() => {
+    const timer = setTimeout(() => {
+        setDebouncedQuery(query)
+    }, 400)
+
+    return () => clearTimeout(timer)
+  }, [query])
+
+  useEffect(() => {
+    if (searchTerm.length <2 ) {
+      return
+    }
+
+    const controller = new AbortController()
+
+    async function getPreviewServices() {
+        setPreviewLoading(true)
+        setPreviewError('')
+
+        const { data, error, count } = await supabase
+            .from('services')
+            .select('id, name, description, categories(name, slug)', {
+              count: 'exact'
+            })
+            .textSearch('search_document', searchTerm, {
+              config:'english',
+              type: 'websearch'
+            })
+            .limit(3)
+            .abortSignal(controller.signal)
+
+        if (controller.signal.aborted) {
+          return
+        }
+
+        setPreviewLoading(false)
+
+        console.log('Database preview:', data)
+        console.log('Database error:', error)
+        console.log('Total matching services:', count)
+
+        if (error) {
+          setPreviewError('Unable to load search results.')
+          return
+        }
+
+        setPreviewServices(data)
+        setPreviewCount(count)
+    }
+
+    getPreviewServices()
+
+    return () => controller.abort()
+
+  }, [searchTerm])
 
   // Retrieve categories from Supabase
   useEffect(() => {
     async function getCategories() {
       const { data, error } = await supabase
         .from('categories')
-        .select('*')
+        .select('is, name, slug, icon')
 
       if (error) {
         console.error(error)
@@ -45,32 +97,6 @@ function App() {
     getCategories()
   }, [])
 
-  // Retrieve services from Supabase
-  useEffect(() => {
-    async function getServices() {
-      const { data, error } = await supabase
-        .from('services')
-        .select('*, categories(name, slug)')
-
-      setServicesLoading(false)
-
-      if (error) {
-        console.error(error)
-        setServicesError('Unable to load services. Please try again later.')
-        return
-      }
-
-      setLiveServices(data)
-    }
-
-    getServices()
-  }, [])
-
-  console.log('Live services:', liveServices)
-  console.log('Search query:', query)
-  console.log('Search term:', searchTerm)
-  console.log('Matching services:', matchingServices)
-
   return (
     <>
       {/* Site header*/}
@@ -80,8 +106,8 @@ function App() {
       {/* HomePage*/}
     <main>
       <Routes>
-      <Route path="/" element={<HomePage searchTerm={searchTerm} setQuery={setQuery} servicesLoading={servicesLoading} servicesError={servicesError} matchingServices={matchingServices} liveCategories={liveCategories} siteName={siteName} query={query} />} />
-      <Route path='/services' element={<ServicesPage liveCategories={liveCategories} liveServices={liveServices} servicesLoading={servicesLoading} servicesError={servicesError}/>} />
+      <Route path="/" element={<HomePage searchTerm={searchTerm} setQuery={setQuery} servicesLoading={previewLoading} servicesError={previewError} matchingServices={previewServices} liveCategories={liveCategories} siteName={siteName} query={query} totalResults={previewCount} />} />
+      <Route path='/services' element={<ServicesPage siteName={siteName}/>} />
       <Route path="*" element={<NotFoundPage />}/>
       </Routes>
     </main>

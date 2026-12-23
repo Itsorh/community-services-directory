@@ -1,10 +1,18 @@
 import ServiceCard from './ServiceCard'
-export default function SearchResults({ servicesError, servicesLoading, matchingServices}) {
+export default function SearchResults({ servicesError, servicesLoading, matchingServices, variant="detailed", totalResults }) {
  return (
         <section className="search-section" id="search-results">
             <div className="page-container">
 
               <h2>Search Results</h2>
+              {variant === 'compact' &&
+                !servicesLoading &&
+                !servicesError && 
+                matchingServices.length > 0 && (
+                  <p className="search-preview-count">
+                    Showing {matchingServices.length} of {totalResults} results
+              </p>
+            )}
 
             {/* Loading message */}
 
@@ -38,6 +46,7 @@ export default function SearchResults({ servicesError, servicesLoading, matching
                       <ServiceCard
                         key={service.id}
                         service={service}
+                        variant={variant}
                       />
                     ))}
                   </ul>

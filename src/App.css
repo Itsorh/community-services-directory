@@ -55,7 +55,8 @@ body {
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  min-height: 350px;
+  min-height: 250px;
+  min-width: 502px;
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -64,7 +65,7 @@ body {
 
 .site-title {
   width: fit-content;
-  max-width: 60%;
+  max-width: 475px;
   background-color: #fff;
   padding: 1.5rem 2rem;
   box-sizing: border-box;
@@ -138,19 +139,70 @@ h2 {
   margin: 0;
 }
 
+.search-panel {
+  border-radius: 10px;
+  box-sizing: border-box;
+  border: 1.5px solid #767676;
+  background-color: #fff;
+  margin-block: 2rem;
+}
+
+.search-panel .search-section {
+  padding: 0;
+}
+
+.search-panel .page-container {
+  width: 100%;
+}
+
+.search-panel #search-results {
+  border-top: 2px solid #ddd;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+#search-results ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
 .search-box {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 15px 15px 15px 14px;
-  background-color: #fff;
   color: #444;
-  border: 1px solid #767676;
-  border-radius: 10px;
-  box-sizing: border-box;
 }
 
-.search-box:focus-within {
+.view-all-results {
+  display: block;
+  padding: 1rem;
+  border-top: 1px solid #ddd;
+  border-radius: 0 0 9px 9px;
+  background-color: #f5eef5;
+  color: #8d2e88;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.view-all-results:hover {
+  background-color: #eadbea;
+}
+
+.view-all-results:focus-visible {
+  outline: 2px solid #8d2e88;
+  outline-offset: 2px;
+}
+
+.search-preview-count {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #595959;
+}
+
+.search-panel:focus-within {
   outline: 2px solid #8d2e88;
   outline-offset: 2px;
 }
@@ -206,6 +258,49 @@ h2 {
 .search-box button:focus-visible {
   outline: 2px solid #42153f;
   outline-offset: 2px;
+}
+
+.service-card {
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.service-card h3 {
+  color: #8d2e88;
+  margin: 0 0 0.5rem;
+}
+
+.service-card p {
+  margin: 0.25rem 0;
+}
+
+.service-card--compact {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.service-card--compact:last-child {
+  border-bottom: none;
+}
+
+.service-card--compact h3 {
+  font-size: 1.1rem;
+}
+
+.service-card--compact p {
+  font-size: 0.9rem;
+}
+
+.service-card--detailed {
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.service-card--detailed h3 {
+  font-size: 1.4rem;
 }
 
 /* Accessibility utilities */
