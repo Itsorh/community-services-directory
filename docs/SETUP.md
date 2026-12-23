@@ -60,7 +60,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 
 Replace placeholders with the project's actual URL and publishable key. Restart Vite after changing environment variables. The VITE_ prefix exposes values to browser code: never use a secret or service_role key here. .env.local is ignored by the existing *.local rule. Verify with git check-ignore .env.local; recreate it separately on another machine. Database access is enforced by explicit grants and row-level security, not by hiding the publishable key.
 
-The existing Supabase project contains categories and services. See [reference](REFERENCE.md) for schema and access notes. No production database credentials are recorded in these docs.
+The existing Supabase project contains categories, services, tags and service_tags. The historical demo catalogue uses an indexed search_document column; use the existing project rather than recreating sample records. See the reference for schema notes. Database schema/data changes are separate from the frontend Git deployment. See [reference](REFERENCE.md) for schema and access notes. No production database credentials are recorded in these docs.
 
 
 ## GitHub Pages deployment (verified 20 December 2026)

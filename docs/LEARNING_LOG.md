@@ -54,3 +54,18 @@ See [technical reference](REFERENCE.md) for worked examples and [pocket learning
 - Used a ternary to filter when a category exists or return the entire array otherwise. Added wildcard path * and NotFoundPage with a home link.
 - Recognised a missing ServicesPage import from lint independently, corrected misspelled props, and reported working results.
 - Verified on GitHub: milestone source commit f93b2ab and successful Pages workflow run #3. Next: individual service detail pages. Complete final lint and live-browser check list in PROGRESS.md.
+
+## 22–23 December — Search previews, real demo data and bandwidth
+
+- Extracted SearchPanel, wrapping SearchForm and SearchResults within one expanding bordered container. Shared a ServiceCard between compact and detailed contexts with a variant prop and template-literal CSS class. Compact text is shortened for display; this does not shorten the database payload.
+- Practised slice(0, 3), array.length, default props and distinguishing a preview count from the full count. Passed totalResults through the component chain rather than counting only three returned rows. Put the count under the results heading and used a Link carrying q to the shared ServicesPage.
+- Replaced the sample catalogue with approved historical demo data after reviewing categorisation. The import uses general service categories plus separate tags/provenance, rather than treating every entry as SEND-specific. Historical rows are published for demo purposes, not verified for current use.
+- Learned why selecting specific columns is more efficient than select('*') for service records; a nested relation uses categories(name, slug).
+- Built controlled input debounce with an effect, setTimeout and cleanup via clearTimeout. The input changes immediately; the query waits 400 ms, with a two-character minimum. Comparing a string directly to 2 is not the same as checking its length.
+- Replaced client-side filtering with Supabase textSearch on an indexed search_document. Requested three preview rows and count: 'exact' so the total is independent of the limit. Full-text search matches words rather than arbitrary substrings; ranking is a separate lesson.
+- Practised AbortController cleanup, its signal and avoiding state updates from an aborted request. Removed the initial all-services fetch and its unused state.
+- Moved results state and API retrieval to ServicesPage. useSearchParams reads q and category; let request enables conditional query chaining before awaiting it. categories!inner and eq on categories.slug constrain the parent service records. The results are limited to 20 and ordered by ID.
+- Debugged scope: data/error/count exist inside the asynchronous function where destructured, not outside it. Corrected setter spelling, quote placement, and state types; unused-variable lint identified unfinished connections.
+- Next: verify bandwidth in Network, finish link/submit behaviour, add URL-backed filters, deterministic/relevant sorting and pagination.
+
+- GitHub source commit 09af580 verified. Review identified two valid-JavaScript typos that lint may not detect: the category select column is (should be id) and service.descriotion (should be service.description). Correct locally and test before considering the milestone complete.

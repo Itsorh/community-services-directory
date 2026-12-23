@@ -188,7 +188,7 @@ src/
   index.css
   assets/
   lib/supabase.js
-  components/             # Hero, SiteHeader, SiteFooter, SearchForm,
+  components/             # Hero, SiteHeader, SiteFooter, SearchPanel, SearchForm,
                           # SearchResults, CategoryGrid, CategoryTile, ServiceCard
   pages/                  # HomePage, ServicesPage, NotFoundPage
 ```
@@ -219,9 +219,9 @@ import { Link } from 'react-router-dom'
 
 With HashRouter the URL becomes /community-services-directory/#/services?category=children-and-families. Vite's BASE_URL still matters for hosting/assets but is not added to Link destinations. BrowserRouter uses ordinary paths and typically needs server fallback routing; HashRouter suits this static host. Contensis React Base can have its own routing/SSR requirements.
 
-### Find, filter and the ternary
+### Find, filter and the ternary (historical client-side example)
 
-Inside ServicesPage, receive liveServices, liveCategories, servicesLoading and servicesError from App.
+In the earlier version of ServicesPage, liveServices, liveCategories, servicesLoading and servicesError came from App. These were superseded by the database-query approach below.
 
 ```jsx
 const [searchParams] = useSearchParams()
@@ -256,3 +256,48 @@ Current limitation: an unknown nonempty category slug produces zero matches and 
 - Invalid element type: check named/default exports, capitalisation and whether a parameter shadows an imported component.
 - No routes matched location: check the logical path and route registration; the category query string is separate.
 - Vite cannot resolve import: check relative path, file existence and casing. VS Code Problems shows lint/diagnostics; M means modified and U means untracked in Git.
+
+## 22–23 December — Search architecture (supersedes the earlier full-array retrieval example)
+
+### State, debounce and cleanup
+
+```jsx
+const [query, setQuery] = useState('')
+const [debouncedQuery, setDebouncedQuery] = useState('')
+useEffect(() => {
+  const timer = setTimeout(() => setDebouncedQuery(query), 400)
+  return () => clearTimeout(timer)
+}, [query])
+const searchTerm = debouncedQuery.trim().toLowerCase()
+```
+
+A controlled input still uses query. Only the database query waits. Check searchTerm.length >= 2, not searchTerm >= 2. Timer cleanup prevents every keystroke triggering its own request. In the separate request effect, create an AbortController after the minimum-length guard, chain .abortSignal(controller.signal), check controller.signal.aborted before updating state, and return () => controller.abort().
+
+### Database queries and counts
+
+```js
+const { data, error, count } = await supabase
+  .from('services')
+  .select('id, name, description, categories(name, slug)', { count: 'exact' })
+  .textSearch('search_document', searchTerm, {
+    config: 'english', type: 'websearch'
+  })
+  .limit(3)
+```
+
+data.length is the number of returned records; count is the total matching the query. A limit is not a relevance ranking. The weighted full-text index supports matching; rank-based sorting is a separate database operation. Full descriptions still cross the network even if CSS/JS truncates display.
+
+On ServicesPage, obtain searchParams before calling .get('q') or .get('category'). Start a query builder in let request; conditionally assign request = request.eq('categories.slug', selectedCategory) and request = request.textSearch(...). Select categories!inner(name, slug) for parent filtering through its related category. Await once, after the conditions, with .order('id').limit(20). Without q or category both conditions are skipped, so the first 20 published services are returned. Paging remains to be implemented. A query builder is not the returned data.
+
+### Catalogue schema (demo import)
+
+- categories: id, name, unique slug, icon.
+- services: stable ID, category_id foreign key, name, description, optional website, published, created_at; plus unique source_reference, verification_status, postcode_district, search_keywords, generated search_document (tsvector).
+- tags: id, kind, label; unique kind/label. Kinds include service_type, audience, accessibility and disability.
+- service_tags: composite key (service_id, tag_id), evidence, verified. Inferred tags must not be treated as verified eligibility.
+- Search uses English full-text matching with weighted name, keywords and description and a GIN index. Category and postcode indexes support retrieval. Anonymous/authenticated public access is read-only under grants/RLS; published services are visible. Staging, editorial source material and sample backups are in non-exposed directory_private.
+- Imported 574 historical, unverified demo listings in 15 categories, 54 tags and 2,227 associations. Do not use as a verified current directory. No credentials or private source workbook belong in the repository.
+
+### Verify efficiency rather than assume it
+
+Open DevTools Network > Fetch/XHR. Refresh the homepage with an empty search, confirm categories load and there is no full-catalogue services request. Type a query quickly, pause, look for the text-search request and up to three rows in its response; compare count with the result list. Navigate via View all and a category tile and inspect up to 20 returned rows with appropriate q/category filters. Record the transferred sizes and number of requests. Cancellation prevents stale preview updates but cannot guarantee that a server has done no work. Review Supabase usage before enabling paid features.

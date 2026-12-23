@@ -51,3 +51,12 @@ Local service modelling, cards and live search have been implemented; the earlie
 | Data and content management | Category error handling, data fields, authorised editorial workflows and Contensis transfer. Warn about costs before introducing new services. |
 
 The design is inspired by familiar faceted search layouts, not a request to copy an existing website. Use our existing Derbyshire Directory design language.
+
+## Current priorities — 23 December 2026
+
+1. Fix the categories projection typo (is → id) and ServiceCard description typo; add a prominent demo/unverified data notice and complete search regression/network checks.
+2. Finish homepage submit/Enter behaviour, hide the all-results link during loading/error/no matches, confirm encoded queries and cancellation.
+3. Build URL-backed category filters, clear/reset controls, combined search and category, then sorting/relevance. Add additional tag filters only with clear definitions and provenance; inferred tags do not verify eligibility.
+4. Fetch individual service details by ID, then add server-side pagination for results beyond 20.
+5. Investigate returning short excerpts instead of full descriptions for preview, category projection, count expense and caching; measure before adding complexity or cost.
+6. Continue keyboard, focus, live announcements, narrow layout, error states, admin and Contensis transfer exercises.

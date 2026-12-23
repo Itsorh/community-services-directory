@@ -94,3 +94,19 @@ This supersedes the next-lesson order above. The learner wants a limited live-se
 Reuse existing App data fetching, HashRouter, HomePage, ServicesPage, SearchForm, SearchResults, CategoryGrid and ServiceCard. Do not rebuild a separate category results page or add a new database table simply for the preview. Keep filter logic reusable rather than duplicating it across pages. Initial preview and filters work on existing loaded records; location, age, eligibility and other filters are examples only until the underlying data is defined. No new paid package or service is required for milestones 8–10; assess limits and potential costs before expanding the data model or server-side search.
 
 The actual React implementation is still a hands-on learner exercise. The revised roadmap is a plan, not a claim that these features already exist.
+
+## Revised working roadmap — 23 December 2026
+
+The historical catalogue import made minimising data transfer a priority. Search now belongs in Supabase, not in a client-side filter of the entire catalogue. The earlier slice and filter exercises remain useful JavaScript practice, not the target data architecture.
+
+| Milestone | Current learning sequence |
+| --- | --- |
+| 8 — Search and efficient retrieval | Compact cards, three-record debounced homepage preview, exact total count, URL query hand-off, database-side search/category filtering, maximum 20 records per results request. Finish submit/Enter navigation, cancellation and network verification. |
+| 9 — Filters and sorting | One unified results page, URL-backed category controls and clear/reset, combine q and category, then add verified filter dimensions as appropriate. Implement deterministic sorting and relevance ranking; a full-text match alone is not a relevance sort. |
+| 10 — Service details | Query one service by stable ID; fetch optional longer content/contact fields only when requested. |
+| 11 — Pagination and scale | Implement page/range controls on the database query, preserve filters and order, verify counts and bandwidth. Consider short server-returned excerpts, reuse/caching and whether exact counts remain appropriate at scale. |
+| 12 — Accessibility and responsive review | Keyboard, screen-reader feedback, contrast, focus, narrow-width layouts, and semantic structure. |
+| 13 — Administration | Safe editorial permissions, verification workflow and data quality; never treat inferred tags as verified eligibility. |
+| 14 — Contensis transfer | Compare database/API retrieval with Contensis content types and Delivery API; transfer component and routing skills. |
+
+Prioritise a visible demo-data notice before wider sharing, since historical service information may be out of date. All these lessons can use the existing services; do not enable paid features without checking costs first.

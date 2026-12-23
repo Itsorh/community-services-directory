@@ -1,11 +1,11 @@
 
 # Project progress
 
-Last updated: 22 December 2026
+Last updated: 23 December 2026
 
 ## Overall progress
 
-- Current working roadmap: Milestone 7 — Routing and category browsing (implemented, committed and deployed; final manual checks remain)
+- Current working roadmap: Milestone 8 — Search preview and database-powered results (core implementation; completion checks below)
 - The original 14-item checklist below is retained as a historical roadmap, not a current completion percentage.
 - Project status: In development
 
@@ -93,12 +93,12 @@ The mobile layout and explicit render-entry-point checks remain unverified. Head
 
 1. Pull this documentation update before starting the next session.
 2. Complete any remaining production browser checks below.
-3. Start revised Milestone 8: homepage search preview and a unified full results page. See LEARNING_PLAN.md.
+3. Finish Milestone 8 verification and begin Milestone 9: URL-backed filters and sorting. See LEARNING_PLAN.md.
 4. Revisit responsive layout, keyboard focus, route-change announcements and category error handling.
 
 ## Blockers
 
-No reported application blockers. Source routing and the successful deployment run have been verified on GitHub. Manual browser tests are learner-reported; a fresh comprehensive browser/accessibility test has not been performed.
+Source review of the 23 December commit found two typos: categories select uses is instead of id; ServiceCard uses service.descriotion instead of service.description in the non-truncated branch. Correct these and retest. The new search still needs network and end-to-end browser checks.
 
 ## Documentation routine
 
@@ -180,16 +180,36 @@ The learner reported working category navigation, filtered results, browse-all a
 - [ ] Test live GitHub Pages home, search and category links, refreshing deep links, back/forward, and the wildcard page's home link.
 - [ ] Review keyboard focus, screen-reader announcements on route changes and narrow layouts.
 
-### Milestone 8 — Search preview and full results page (next)
+### Milestone 8 — Search preview and full results page (core implemented)
 
 Scope revised 22 December after the learner described their intended directory experience. Milestone 7 remains complete, with manual verification still outstanding.
 
-- [ ] Limit homepage preview (proposed initial limit: three) without losing the full match count.
-- [ ] Add View all N results link with URL-encoded q.
+- [x] Compact homepage preview: at most three records and exact total count from Supabase.
+- [x] Add View all N results link carrying URL-encoded q; test special characters in browser.
 - [ ] Make homepage submit/Enter navigate to the results page (proposed).
-- [ ] Read q in existing ServicesPage using useSearchParams.
-- [ ] Reuse shared text filtering and combine with the existing category parameter.
+- [x] Read q in existing ServicesPage using useSearchParams.
+- [x] Search/filter in Supabase and combine q with the category parameter, limiting requests to 20 records.
 - [ ] Verify search-only, category-only, combined, browse-all, zero-results, refresh and browser history.
-- [ ] Run lint/build, commit and deploy.
+- [x] Commit and push source: [09af580](https://github.com/Itsorh/community-services-directory/commit/09af580e10a1d28d66fa4eba4e6490c92e586701).
+- [ ] Confirm final lint/build/deploy and browser checks.
 
-Milestone 9 adds interactive category filtering, clearing, sorting and accessible responsive results layout. Milestone 10 retains the planned individual service detail page (dynamic route/useParams, existing data and appropriate feedback). No application changes have been made by this roadmap update.
+Milestone 9 adds interactive category filtering, clearing, sorting and accessible responsive results layout. Milestone 10 retains the planned individual service detail page (dynamic route/useParams, existing data and appropriate feedback). 
+
+#### Data migration and efficiency — 22–23 December
+
+- [x] Replace four fictional sample records with 574 published historical demo listings, 15 categories and a tag model (54 tags, 2,227 associations).
+- [x] Add searchable document/index and retain read-only public permissions and private staging.
+- [x] Remove the global full-service download from App; request only categories on initial homepage load (fix projection typo below).
+- [x] Debounce text for 400 ms and only query with at least two characters.
+- [x] Abort obsolete homepage preview requests; distinguish results count from returned record count.
+- [x] Move full results retrieval into ServicesPage; request at most 20 records, with selected columns.
+- [ ] Measure actual request sizes in DevTools and verify no bulk services request on homepage refresh.
+- [ ] Add full-results request cancellation and verify rapid navigation, empty searches and failed requests.
+- [ ] Verify relevance ordering, safe link encoding, link visibility on zero/loading/error and accurate counts.
+- [ ] Add pagination; currently only the first 20 matches can be displayed.
+- [ ] Display historical/unverified demo notice in the website itself, before wider use.
+
+The database search matches words using PostgreSQL full-text search; it does not yet rank cards by relevance. Historical/inferred tags are not verified service eligibility. The record limits reduce row transfer; full descriptions are still returned to the browser and no measured bandwidth reduction is claimed.
+
+- [ ] Correct `select('is, name, slug, icon')` to `select('id, name, slug, icon')` in App.jsx and `service.descriotion` to `service.description` in ServiceCard.jsx; verify both card variants and tiles. Guard against null descriptions if permitted by schema.
+- [ ] Show full-results count (currently only the compact count is rendered).

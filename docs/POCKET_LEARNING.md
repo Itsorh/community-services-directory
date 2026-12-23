@@ -77,3 +77,27 @@ Try one question at a time before reading the answers.
 11. undefined has no length property; [] has length 0.
 12. Match otherwise unmatched client routes; no.
 13. git status, then git pull --ff-only origin main.
+
+## 23 December revision — Efficient database search
+
+1. Why does the input use query rather than debouncedQuery?
+2. What does the cleanup return from the debounce effect?
+3. A response has three rows but count 184. What does each number represent?
+4. Does .limit(3) mean the three most relevant results?
+5. Why use categories!inner for category filtering?
+6. Why use let request for optional filters and await once after them?
+7. Does shortening text in ServiceCard reduce database bandwidth?
+8. Why abort an old search?
+9. If 20 of 184 full results are displayed, what feature is still missing?
+
+### Answers
+
+1. Input reacts immediately; database retrieval waits for typing to pause.
+2. A function that clears the old timeout.
+3. Returned records and total matching records.
+4. No; explicit ordering/ranking is needed.
+5. It restricts parent records to matching joined categories.
+6. Compose the conditional query before executing it.
+7. No, the full description was already downloaded.
+8. Avoid stale responses overwriting newer ones and reduce unnecessary transfer where possible.
+9. Pagination.
