@@ -1,7 +1,7 @@
 
 # Project progress
 
-Last updated: 23 December 2026
+Last updated: 24 December 2026
 
 ## Overall progress
 
@@ -98,7 +98,7 @@ The mobile layout and explicit render-entry-point checks remain unverified. Head
 
 ## Blockers
 
-Source review of the 23 December commit found two typos: categories select uses is instead of id; ServiceCard uses service.descriotion instead of service.description in the non-truncated branch. Correct these and retest. The new search still needs network and end-to-end browser checks.
+The category projection and service description typos identified on 23 December have been corrected. The learner reported the new icons work, and local lint and GitHub Pages deployment passed. The historical catalogue still needs a visible demo notice before wider use; full search regression, network and accessibility checks remain open.
 
 ## Documentation routine
 
@@ -191,7 +191,8 @@ Scope revised 22 December after the learner described their intended directory e
 - [x] Search/filter in Supabase and combine q with the category parameter, limiting requests to 20 records.
 - [ ] Verify search-only, category-only, combined, browse-all, zero-results, refresh and browser history.
 - [x] Commit and push source: [09af580](https://github.com/Itsorh/community-services-directory/commit/09af580e10a1d28d66fa4eba4e6490c92e586701).
-- [ ] Confirm final lint/build/deploy and browser checks.
+- [x] Confirm local lint and successful CI build/deploy for the current code (24 December, commit 564eb5d).
+- [ ] Complete the remaining comprehensive browser and search regression checks.
 
 Milestone 9 adds interactive category filtering, clearing, sorting and accessible responsive results layout. Milestone 10 retains the planned individual service detail page (dynamic route/useParams, existing data and appropriate feedback). 
 
@@ -211,5 +212,19 @@ Milestone 9 adds interactive category filtering, clearing, sorting and accessibl
 
 The database search matches words using PostgreSQL full-text search; it does not yet rank cards by relevance. Historical/inferred tags are not verified service eligibility. The record limits reduce row transfer; full descriptions are still returned to the browser and no measured bandwidth reduction is claimed.
 
-- [ ] Correct `select('is, name, slug, icon')` to `select('id, name, slug, icon')` in App.jsx and `service.descriotion` to `service.description` in ServiceCard.jsx; verify both card variants and tiles. Guard against null descriptions if permitted by schema.
+- [x] Correct `select('is, name, slug, icon')` to `select('id, name, slug, icon')` and `service.descriotion` to `service.description`; use optional chaining before checking description length.
+- [ ] Verify both card variants, all tile links and null-description handling, as part of the full browser regression checks.
 - [ ] Show full-results count (currently only the compact count is rendered).
+
+#### 24 December — Reusable category icons (completed mini-lesson)
+
+- [x] Create CategoryIcon.jsx with a module-scoped icon map, object property shorthand, dynamic JSX component and guard clause.
+- [x] Refactor CategoryGrid/CategoryTile to pass icon names rather than component references.
+- [x] Select the related category icon in both preview and full-results Supabase queries; render it beside each service title.
+- [x] Expand support to all 15 approved icons plus the four previous icon identifiers, with no new package.
+- [x] Pass local ESLint; rebase over remote documentation commit; push [564eb5d](https://github.com/Itsorh/community-services-directory/commit/564eb5d71b10138b21cb08ef066bbe72b0ccee9b) and verify successful Pages deployment before updating the live data.
+- [x] Update the icon column of 15 categories through Supabase using slug-based UPDATE FROM VALUES; independent read-only check verified all 15 match the approved mapping.
+- [x] Learner reported the updated icons work.
+- [ ] Keep the previous four mappings for compatibility for now; remove them only after checking no records or other consumers require them.
+
+Next practical challenge: add the prominent historical-demo notice and finish search submit/Enter and URL-backed results behaviour. Optional logo assets and a category-icon fallback are a later demo enhancement, not implemented storage or upload functionality.

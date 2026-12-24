@@ -54,9 +54,17 @@ The design is inspired by familiar faceted search layouts, not a request to copy
 
 ## Current priorities — 23 December 2026
 
-1. Fix the categories projection typo (is → id) and ServiceCard description typo; add a prominent demo/unverified data notice and complete search regression/network checks.
+1. Category projection and ServiceCard description typos were corrected on 24 December. Add a prominent demo/unverified data notice and complete search regression/network checks.
 2. Finish homepage submit/Enter behaviour, hide the all-results link during loading/error/no matches, confirm encoded queries and cancellation.
 3. Build URL-backed category filters, clear/reset controls, combined search and category, then sorting/relevance. Add additional tag filters only with clear definitions and provenance; inferred tags do not verify eligibility.
 4. Fetch individual service details by ID, then add server-side pagination for results beyond 20.
 5. Investigate returning short excerpts instead of full descriptions for preview, category projection, count expense and caching; measure before adding complexity or cost.
 6. Continue keyboard, focus, live announcements, narrow layout, error states, admin and Contensis transfer exercises.
+
+## 24 December — Additional demo enhancement
+
+| Priority | Success check |
+| --- | --- |
+| Optional service logos (later) | Add two or three fictional/demo-approved logos as local assets first; use the shared CategoryIcon when logo is absent or fails to load. Keep logo size consistent, avoid redundant alt text beside the service name, and verify both search-card variants. No upload/storage functionality yet. |
+| Potential editorial logo upload | Only if needed after the prototype: choose approved storage/API, validate file type and size, authorise editor-only uploads, deletion and replacement, and review limits and possible charges before enabling. Production database, API, hosting and storage arrangements would be agreed with corporate IT. |
+| Icon-map maintenance | Verify no records or other consumers need Users, HandHeart, HeartPulse or CalendarDays before removing these backward-compatible entries. |

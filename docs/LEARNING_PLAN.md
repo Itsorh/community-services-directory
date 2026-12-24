@@ -110,3 +110,7 @@ The historical catalogue import made minimising data transfer a priority. Search
 | 14 — Contensis transfer | Compare database/API retrieval with Contensis content types and Delivery API; transfer component and routing skills. |
 
 Prioritise a visible demo-data notice before wider sharing, since historical service information may be out of date. All these lessons can use the existing services; do not enable paid features without checking costs first.
+
+## 24 December — Reusability mini-lesson complete
+
+The learner extracted a shared CategoryIcon component, rendered it across tiles and service cards, and approved 15 distinct database-driven category symbols. The code was deployed before changing the live database, with local lint, successful CI and all 15 mappings verified. Continue Milestone 8 verification and the demo-data notice, then Milestone 9 filters/sorting. A small optional logo demo with category-icon fallback is recorded in the backlog for later; it does not alter the current milestone sequence.

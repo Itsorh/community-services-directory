@@ -101,3 +101,27 @@ Try one question at a time before reading the answers.
 7. No, the full description was already downloaded.
 8. Avoid stale responses overwriting newer ones and reduce unnecessary transfer where possible.
 9. Pagination.
+
+## 24 December revision — Reusable components and compatibility
+
+1. Why did we move the icon map out of CategoryGrid?
+2. What does const iconMap = { Palette } mean?
+3. Why capitalise Icon when rendering it in JSX?
+4. What happens when a mapping is missing and the component returns null?
+5. Why is service.categories?.icon different from service.categories.icon?
+6. Why select icon through the existing category relationship?
+7. Why deploy the React icon map before updating Supabase?
+8. What does the WHERE clause do in UPDATE FROM VALUES?
+9. What is the safe first command before coding on another machine when only documentation has changed remotely?
+
+### Answers
+
+1. Share the rendering logic between tiles and cards; avoid dependency on another component's local scope.
+2. The property Palette has the value of the imported Palette component.
+3. Uppercase identifies a React component, not a native element.
+4. No icon is rendered; the parent label remains.
+5. Optional chaining returns undefined instead of throwing if categories is null or undefined.
+6. Retrieve the related icon with the service query; no extra request per service.
+7. Both old and new database identifiers must be understood by the published frontend.
+8. Match the intended existing row by stable slug; update only matching rows.
+9. Check git status, then git pull --ff-only origin main if clean.

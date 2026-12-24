@@ -1,6 +1,6 @@
 # Community Services Directory
 
-A hands-on React learning project for building a directory that helps people find local support and services. The React + Vite directory now has reusable components, live search and a Supabase-backed service and category catalogue. It supports client-side routing, category browsing, a fallback page, compact homepage search previews and a unified database-powered results page.
+A hands-on React learning project for building a directory that helps people find local support and services. The React + Vite directory now has reusable components, live search and a Supabase-backed service and category catalogue. It supports client-side routing, category browsing, a fallback page, compact homepage search previews and a unified database-powered results page, with a shared category icon component and 15 distinct database-driven category icons.
 
 ## Live directory
 

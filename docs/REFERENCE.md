@@ -128,7 +128,7 @@ const matchingServices = liveServices.filter(service =>
 )
 ```
 
-Database icon values are strings. An iconMap maps these strings to imported Lucide components, e.g. `const iconMap = { Users, HandHeart, HeartPulse, CalendarDays }`. Pass `Icon={iconMap[category.icon]}` to CategoryTile and use `<Icon />` inside. Consider a fallback for unknown strings.
+Database icon values are strings. The original approach passed a component reference through CategoryGrid. On 24 December this was refactored into a shared CategoryIcon that receives an icon name, maps it to an imported Lucide component and returns null for a missing mapping. See the reusable component example below.
 
 ### Conditional rendering and accessible feedback
 
@@ -301,3 +301,62 @@ On ServicesPage, obtain searchParams before calling .get('q') or .get('category'
 ### Verify efficiency rather than assume it
 
 Open DevTools Network > Fetch/XHR. Refresh the homepage with an empty search, confirm categories load and there is no full-catalogue services request. Type a query quickly, pause, look for the text-search request and up to three rows in its response; compare count with the result list. Navigate via View all and a category tile and inspect up to 20 returned rows with appropriate q/category filters. Record the transferred sizes and number of requests. Cancellation prevents stale preview updates but cannot guarantee that a server has done no work. Review Supabase usage before enabling paid features.
+
+## 24 December — Reusable icons and release order
+
+A shortened example (the real map currently has 19 entries):
+
+```jsx
+import { Palette, Bike, Baby } from 'lucide-react'
+
+const iconMap = { Palette, Bike, Baby }
+
+export default function CategoryIcon({ name }) {
+  const Icon = iconMap[name]
+  if (!Icon) {
+    return null
+  }
+  return <Icon className="category-icon" aria-hidden="true" />
+}
+```
+
+Object property shorthand avoids repeating identical property and variable names. Module scope allows the constant to be created once when the module loads. A capitalised JSX tag resolves to a component; a lowercase tag is ordinarily a native element. A guard clause returns early rather than rendering an undefined icon. For untrusted arbitrary icon names, a future hardening step is to check Object.hasOwn(iconMap, name) before lookup to exclude inherited object properties.
+
+- CategoryGrid passes icon={category.icon} to CategoryTile; CategoryTile renders <CategoryIcon name={icon} />.
+- Preview query selects categories(name, slug, icon); full search selects categories!inner(name, slug, icon). This uses the existing relationship without another API request.
+- ServiceCard renders <CategoryIcon name={service.categories?.icon} /> beside the service's title. Icons are decorative because the nearby text conveys the category/service meaning.
+- Use display: flex, align-items: center and gap on .service-card-title to align the icon and text.
+- A SQL UPDATE can match stable slugs against a VALUES relation instead of issuing 15 separate requests. RETURNING shows affected records. Verify the resulting mapping with a separate read-only SELECT.
+
+```sql
+UPDATE public.categories AS c
+SET icon = v.icon
+FROM (VALUES
+  ('activities-arts-and-social-groups', 'Palette'),
+  ('sport-and-physical-activity', 'Bike')
+) AS v(slug, icon)
+WHERE c.slug = v.slug
+RETURNING c.name, c.icon;
+```
+
+This is a **two-row example only**; the actual approved update affected 15 categories. The complete applied mapping is below:
+
+| Category slug | Lucide export |
+| --- | --- |
+| activities-arts-and-social-groups | Palette |
+| sport-and-physical-activity | Bike |
+| family-parenting-and-early-years | Baby |
+| carers-and-caring-support | HeartHandshake |
+| health-and-therapy | Stethoscope |
+| mental-health-and-emotional-wellbeing | Brain |
+| alcohol-drugs-and-addiction | LifeBuoy |
+| disability-and-neurodivergence | Accessibility |
+| care-and-independent-living | House |
+| accessibility-equipment-and-transport | BusFront |
+| money-food-and-essentials | Wallet |
+| housing-and-homelessness | KeyRound |
+| advice-rights-and-safety | MessagesSquare |
+| education-skills-and-employment | GraduationCap |
+| community-connections-and-volunteering | Handshake |
+
+**Safe rollout:** deploy frontend support for both original and new identifiers first, verify GitHub Actions, then update data. Keep old identifiers until no consumers need them. When a push is rejected, inspect the remote changes and run git pull --rebase origin main if appropriate; do not force push. If a docs-only commit was made remotely and your working tree is clean, git pull --ff-only origin main keeps devices synchronised.
