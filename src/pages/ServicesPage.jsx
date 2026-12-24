@@ -21,7 +21,7 @@ useEffect(() => {
 
         let request = supabase
             .from('services')
-            .select('id, name, description, categories!inner(name, slug)', {
+            .select('id, name, description, categories!inner(name, slug, icon)', {
                 count: 'exact'
             })
 

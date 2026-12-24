@@ -44,7 +44,7 @@ function App() {
 
         const { data, error, count } = await supabase
             .from('services')
-            .select('id, name, description, categories(name, slug)', {
+            .select('id, name, description, categories(name, slug, icon)', {
               count: 'exact'
             })
             .textSearch('search_document', searchTerm, {
@@ -84,7 +84,7 @@ function App() {
     async function getCategories() {
       const { data, error } = await supabase
         .from('categories')
-        .select('is, name, slug, icon')
+        .select('id, name, slug, icon')
 
       if (error) {
         console.error(error)

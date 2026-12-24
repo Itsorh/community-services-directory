@@ -1,15 +1,6 @@
-import { Users, HandHeart, HeartPulse, CalendarDays } from 'lucide-react'
 import CategoryTile from './CategoryTile'
 
 export default function CategoryGrid({ liveCategories }) {
-
-    // Category icons
-    const iconMap = {
-    Users: Users,
-    HandHeart: HandHeart,
-    HeartPulse: HeartPulse,
-    CalendarDays: CalendarDays
-    }
 
     return ( 
         <section>
@@ -24,7 +15,7 @@ export default function CategoryGrid({ liveCategories }) {
                     href={'/services?category=' +
                         category.slug
                     }
-                    Icon={iconMap[category.icon]}
+                    icon={category.icon}
                     />
                 ))}
                 </ul>

@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
-export default function CategoryTile({ label, href, Icon }) {
+import CategoryIcon from './CategoryIcon'
+
+export default function CategoryTile({ label, href, icon }) {
   return (
             <li>
                 <Link to={href}>
-                    <Icon className="category-icon" aria-hidden="true" />
+                    <CategoryIcon name={icon} />
                     <span>{label}</span>
                 </Link>
             </li>
