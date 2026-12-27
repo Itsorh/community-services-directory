@@ -23,12 +23,14 @@ export default function SearchPanel({searchTerm, setQuery, servicesLoading, serv
                     variant="compact"
                     />
 
+                    {!servicesLoading && !servicesError && totalResults > 0 && (
                     <Link 
                     to={`/services?q=${encodeURIComponent(searchTerm)}`}
                     className="view-all-results">
                     
                     View all {totalResults} results
                     </Link>
+                    )}
                 </>
             )}
         </div>

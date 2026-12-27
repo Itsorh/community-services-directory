@@ -1,5 +1,11 @@
 import { Search } from 'lucide-react'
-export default function SearchForm({ query, setQuery, searchTerm }) {
+
+import { useNavigate } from 'react-router-dom'
+
+export default function SearchForm({ query, setQuery }) {
+
+  const navigate = useNavigate()
+
   return (
     <section className="search-section">
           <div className="page-container search-form-container">
@@ -9,10 +15,8 @@ export default function SearchForm({ query, setQuery, searchTerm }) {
               onSubmit={(event) => {
                 event.preventDefault()
 
-                if (searchTerm !== '') {
-                  document
-                    .getElementById('search-results')
-                    ?.scrollIntoView()
+                if (query.trim() !== '') {
+                  navigate(`/services?q=${encodeURIComponent(query.trim())}`)
                 }
               }}
             >
