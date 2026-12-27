@@ -5,7 +5,7 @@ Last updated: 27 December 2026
 
 ## Overall progress
 
-- Current working roadmap: Milestone 8 — Search preview and database-powered results (core implementation; completion checks below)
+- Current working roadmap: Milestone 9 — Interactive filters and sorting (starting; Milestone 8 core feature checkpoint reached, residual verification tracked below)
 - The original 14-item checklist below is retained as a historical roadmap, not a current completion percentage.
 - Project status: In development
 
@@ -93,7 +93,7 @@ The mobile layout and explicit render-entry-point checks remain unverified. Head
 
 1. Pull this documentation update before starting the next session.
 2. Complete any remaining production browser checks below.
-3. Make homepage Search/Enter submit navigate to the unified results page; add the prominent historical/demo notice before wider sharing. Finish Milestone 8 verification, then begin Milestone 9: URL-backed filters and sorting. See LEARNING_PLAN.md.
+3. Start Milestone 9: responsive two-column results layout, URL-backed category controls and sorting. Remaining Milestone 8 network/regression checks remain open; learner deferred the demo-data notice until wider sharing. See LEARNING_PLAN.md.
 4. Revisit responsive layout, keyboard focus, route-change announcements and category error handling.
 
 ## Blockers
@@ -128,7 +128,7 @@ At the end of each development session:
 - [x] Milestone 6 — Live database integration
 - [x] Milestone 6.5 — GitHub Pages deployment and cross-platform workflow
 - [x] Milestone 7 — Routing and category browsing (core implementation complete)
-- [ ] Milestone 8 — Homepage search preview and full results page
+- [x] Milestone 8 — Homepage search preview and full results page (core feature checkpoint; remaining regression checks below)
 - [ ] Milestone 9 — Interactive filters and sorting
 - [ ] Milestone 10 — Individual service pages
 
@@ -186,7 +186,7 @@ Scope revised 22 December after the learner described their intended directory e
 
 - [x] Compact homepage preview: at most three records and exact total count from Supabase.
 - [x] Add View all N results link carrying URL-encoded q; test special characters in browser.
-- [ ] Make homepage submit/Enter navigate to the results page (proposed).
+- [x] Make homepage submit/Enter navigate to the results page (uses raw input, trims and encodes it; empty submission stays on homepage).
 - [x] Read q in existing ServicesPage using useSearchParams.
 - [x] Search/filter in Supabase and combine q with the category parameter, limiting requests to 20 records.
 - [ ] Verify search-only, category-only, combined, browse-all, zero-results, refresh and browser history.
@@ -208,7 +208,7 @@ Milestone 9 adds interactive category filtering, clearing, sorting and accessibl
 - [ ] Add full-results request cancellation and verify rapid navigation, empty searches and failed requests.
 - [ ] Verify relevance ordering, safe link encoding, link visibility on zero/loading/error and accurate counts.
 - [ ] Add pagination; currently only the first 20 matches can be displayed.
-- [ ] Display historical/unverified demo notice in the website itself, before wider use.
+- [ ] Display historical/unverified demo notice before wider sharing (deferred by learner for the private learning exercise).
 
 The database search matches words using PostgreSQL full-text search; it does not yet rank cards by relevance. Historical/inferred tags are not verified service eligibility. The record limits reduce row transfer; full descriptions are still returned to the browser and no measured bandwidth reduction is claimed.
 
@@ -238,8 +238,32 @@ Next practical challenge: add the prominent historical-demo notice and finish se
 - [x] Resize the 7490 × 4996 JPEG using macOS sips, preserving aspect ratio and the original source locally. Use the separate optimised asset in CSS.
 - [x] Verify local production output: image reduced from 2,943.91 kB to 407.81 kB (86.1% smaller, around 2.54 MB saved for an uncached image request). Vite build passed; its existing 501.15 kB minified JS chunk triggers a non-blocking 500 kB warning.
 - [x] Commit and push source; verified [cf91c19](https://github.com/Itsorh/community-services-directory/commit/cf91c19c148c919cb1a5f0e51b0ecb9773d1d4c2) and the updated CSS/asset on GitHub.
-- [ ] Check the final production deployment and independently verify representative responsive layouts during the broader regression pass. Local lint output for this session was not supplied separately.
+- [x] Verify successful source deployment for the hero change (GitHub Actions run #11).
+- [ ] Independently verify representative responsive layouts during the broader regression pass. Local lint output for that session was not supplied separately.
 - [x] Learner chose to keep the full-size original education photo for future use. It is tracked in GitHub but not included in the Vite production output; keeping it increases repository storage/clone size but not the current hero image transfer.
 - [ ] Later: investigate code splitting and more efficient image formats/sizes after measuring real performance; do not change warning thresholds merely to hide the warning.
 
 Next lesson: wire Search/Enter to the existing results route, including URL-encoded q and an appropriate empty-query behaviour; retain the immediate live preview. Add the demo-data notice before wider sharing. No new paid service or package is needed.
+
+#### 27 December — Search submission and conditional preview link
+
+- [x] Import useNavigate from react-router-dom and call the hook inside SearchForm before return.
+- [x] Prevent default form submission, read raw query rather than delayed searchTerm, trim it, and navigate to /services?q=... using encodeURIComponent. Empty or whitespace-only submissions stay on the homepage.
+- [x] Remove searchTerm from SearchForm's consumed props; the parent still passes an unnecessary searchTerm prop, a harmless cleanup opportunity.
+- [x] Render the preview link only when !servicesLoading && !servicesError && totalResults > 0, inside the existing minimum-length condition.
+- [x] Learner reported successful fast Enter, encoded ampersand/spaces, empty input, no matches, reload and Back tests. The encoded query example was health%20%26%20wellbeing. Do not equate these checks with complete search/network regression.
+- [x] Verify source pushed: [c001ac9](https://github.com/Itsorh/community-services-directory/commit/c001ac9d87a094557a01a1b02ce1c9ddca78204e).
+- [ ] Footer links currently use ordinary href paths rather than router Link. With HashRouter the pre-hash pathname can retain /privacy-policy on the development server; implement corresponding routes and links during the navigation lesson.
+- [ ] Full-result cancellation, counts, stale preview edge cases, combined category/regression and network verification remain outstanding.
+- [ ] Demo-data notice explicitly deferred by learner for the private learning exercise; revisit before wider sharing. No component was added.
+
+### Milestone 9 — Responsive results layout, filters and sorting (starting)
+
+- [ ] Establish the desktop two-column layout (roughly 1/3 filters, 2/3 results), with a single-column sensible reading order on mobile.
+- [ ] Develop labelled category control(s) using existing category data and the query parameter already read in ServicesPage; preserve q.
+- [ ] Clear/reset filters and show meaningful full-results count, loading/error and empty state.
+- [ ] Implement deterministic A–Z/Z–A sorting; consider relevance ranking separately.
+- [ ] Explore sticky compact header/filter behaviour without trapping scrolling or obscuring focus; check mobile reflow and keyboard access.
+- [ ] Verify and document, then commit/push.
+
+No new paid package or service is required. Build structural layout first, then wire the filters.

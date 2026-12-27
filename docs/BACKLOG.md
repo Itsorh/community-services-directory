@@ -75,3 +75,12 @@ The design is inspired by familiar faceted search layouts, not a request to copy
 - Next hands-on lesson: make Search and Enter submit to /services?q=... with a safely encoded query. Preserve immediate previews, handle empty input and confirm browser refresh/back/forward and special characters. Add the historical-demo notice before wider sharing.
 - The learner chose to retain the original education photo in Git for future creative use. Vite already uses the smaller JPEG; no original-photo cleanup is planned.
 - Later optimisation: measure real cache/transfer and load metrics, consider alternative image formats or responsive variants and route-level code splitting for the existing chunk warning. No new package or paid feature is needed for the next lesson.
+
+## 27 December — Start Milestone 9
+
+The search-submit and conditional-link core features are complete (learner-reported browser checks; comprehensive regression remains open). The learner deferred the demo-data notice until wider sharing.
+
+1. Build responsive filter/results layout using CSS Grid: desktop 1/3 + 2/3; stack in a logical order on mobile. Explore sticky sidebar/compact header once the static layout works, avoiding inaccessible nested scroll areas.
+2. Use existing live categories to build labelled URL-backed controls; maintain q and category together, support clear/reset and accurate result counts.
+3. Add reliable sort controls, then pagination; keep the database query efficient.
+4. Follow up on footer routes and replace ordinary internal anchors with router links, plus the remaining cancellation and network checks.

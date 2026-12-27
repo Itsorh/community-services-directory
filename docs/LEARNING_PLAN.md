@@ -118,3 +118,7 @@ The learner extracted a shared CategoryIcon component, rendered it across tiles 
 ## 27 December — Responsive hero and performance mini-lessons complete
 
 The learner implemented the chosen floating white panel with Flexbox, border shorthand, responsive heading typography and natural wrapping. Optimised the new photo with macOS sips, verified the build references the 407.81 kB JPEG rather than the original 2,943.91 kB asset, and pushed. The overall sequence is unchanged: complete Milestone 8 with the Search/Enter navigation challenge, historical-demo notice and regression/network verification, then start Milestone 9 filters and sorting. Broader responsive/accessibility regression and route-level code splitting remain later exercises.
+
+## 27 December — Search navigation checkpoint; begin Milestone 9
+
+SearchForm now uses useNavigate with the trimmed live query, and SearchPanel guards the all-results link using loading/error/count. The learner reported passing the specified navigation tests and pushed the source. The demo-data notice is deferred at the learner's request until wider sharing; remaining Milestone 8 regression and network checks are still recorded in progress. Start Milestone 9 by constructing an accessible responsive results layout with a roughly one-third filter sidebar and two-thirds results column on desktop, followed by URL-backed category filtering, clear/reset, counts, and sorting. Experiment with sticky controls once the base layout is stable; mobile starts with a natural single-column flow.

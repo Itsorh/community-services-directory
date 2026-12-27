@@ -402,3 +402,33 @@ ls -lh src/assets/*.jpg
 - Compare the image quality in normal desktop/mobile layouts. The 27 December build produced 407.81 kB versus 2,943.91 kB before optimisation: (1 - 407.81 / 2943.91) × 100 ≈ 86.1% reduction. The result depends on image content and quality; there is no universal target file size. Verify real network performance separately.
 - A Vite chunk-size warning is not a build failure. Distinguish minified JS size (501.15 kB here) from compressed transfer estimates (147.14 kB gzip). Later, measure and consider route-level lazy loading/code splitting instead of increasing the warning threshold to suppress it.
 - Stage explicit files when only some local assets should be committed: git add src/App.css src/assets/hero-optimised.jpg. Review git status --short before committing. If an unused original was already tracked, preserve a backup and confirm references before removing it from the working tree; Git history retains old versions.
+
+## 27 December — Programmatic navigation and compound JSX conditions
+
+```jsx
+import { useNavigate } from 'react-router-dom'
+
+// Inside a component rendered within a router:
+const navigate = useNavigate()
+
+// In the form's onSubmit event:
+event.preventDefault()
+if (query.trim() !== '') {
+  navigate(`/services?q=${encodeURIComponent(query.trim())}`)
+}
+```
+
+- Link is appropriate for links the visitor can activate. useNavigate provides a navigation function for events like a form submission. Like other React hooks, call it unconditionally at the top level of the component.
+- Use the raw controlled input for submit; the debounced value may still be stale. encodeURIComponent encodes reserved characters, e.g. an ampersand as %26 and a space as %20. ServicesPage uses useSearchParams to read decoded q.
+- HashRouter stores the app route after #. The base pathname remains outside the hash; an ordinary HTML href can cause a full document load and change that pathname. Use Link for internal routes once those routes exist.
+- The logical NOT operator ! reverses truthiness. The && operator evaluates its right-hand side only if the left side is truthy. Chain them to guard JSX:
+
+```jsx
+{!servicesLoading && !servicesError && totalResults > 0 && (
+  <Link to={`/services?q=${encodeURIComponent(searchTerm)}`}>
+    View all {totalResults} results
+  </Link>
+)}
+```
+
+Use a comparison such as totalResults > 0 to avoid rendering a bare 0. Verify loading, error, zero-result and successful-result conditions with a browser; full-results and stale-preview edge cases need further regression testing.
