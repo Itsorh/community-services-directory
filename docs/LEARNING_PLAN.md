@@ -114,3 +114,7 @@ Prioritise a visible demo-data notice before wider sharing, since historical ser
 ## 24 December — Reusability mini-lesson complete
 
 The learner extracted a shared CategoryIcon component, rendered it across tiles and service cards, and approved 15 distinct database-driven category symbols. The code was deployed before changing the live database, with local lint, successful CI and all 15 mappings verified. Continue Milestone 8 verification and the demo-data notice, then Milestone 9 filters/sorting. A small optional logo demo with category-icon fallback is recorded in the backlog for later; it does not alter the current milestone sequence.
+
+## 27 December — Responsive hero and performance mini-lessons complete
+
+The learner implemented the chosen floating white panel with Flexbox, border shorthand, responsive heading typography and natural wrapping. Optimised the new photo with macOS sips, verified the build references the 407.81 kB JPEG rather than the original 2,943.91 kB asset, and pushed. The overall sequence is unchanged: complete Milestone 8 with the Search/Enter navigation challenge, historical-demo notice and regression/network verification, then start Milestone 9 filters and sorting. Broader responsive/accessibility regression and route-level code splitting remain later exercises.

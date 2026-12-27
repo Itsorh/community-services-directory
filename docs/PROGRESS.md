@@ -1,7 +1,7 @@
 
 # Project progress
 
-Last updated: 24 December 2026
+Last updated: 27 December 2026
 
 ## Overall progress
 
@@ -93,7 +93,7 @@ The mobile layout and explicit render-entry-point checks remain unverified. Head
 
 1. Pull this documentation update before starting the next session.
 2. Complete any remaining production browser checks below.
-3. Finish Milestone 8 verification and begin Milestone 9: URL-backed filters and sorting. See LEARNING_PLAN.md.
+3. Make homepage Search/Enter submit navigate to the unified results page; add the prominent historical/demo notice before wider sharing. Finish Milestone 8 verification, then begin Milestone 9: URL-backed filters and sorting. See LEARNING_PLAN.md.
 4. Revisit responsive layout, keyboard focus, route-change announcements and category error handling.
 
 ## Blockers
@@ -228,3 +228,18 @@ The database search matches words using PostgreSQL full-text search; it does not
 - [ ] Keep the previous four mappings for compatibility for now; remove them only after checking no records or other consumers require them.
 
 Next practical challenge: add the prominent historical-demo notice and finish search submit/Enter and URL-backed results behaviour. Optional logo assets and a category-icon fallback are a later demo enhancement, not implemented storage or upload functionality.
+
+#### 27 December — Responsive floating hero and image optimisation (completed mini-lessons)
+
+- [x] Adapt the existing Hero/App.css rather than creating another component: align-items: flex-end, 2rem bottom padding, remove the 502px hero minimum width.
+- [x] Style the floating white panel with an 8px purple left border, 12px corners and a 36rem maximum width.
+- [x] Move fluid typography onto the h1 with clamp(), line-height 1.15 and margin 0; inherit the font size and reset link padding to resolve the first-line indentation.
+- [x] Learner reported satisfactory responsive/zoom and keyboard-focus checks after testing and refining the panel. Broader page and route accessibility regression remains pending; this is not an independently verified accessibility audit.
+- [x] Resize the 7490 × 4996 JPEG using macOS sips, preserving aspect ratio and the original source locally. Use the separate optimised asset in CSS.
+- [x] Verify local production output: image reduced from 2,943.91 kB to 407.81 kB (86.1% smaller, around 2.54 MB saved for an uncached image request). Vite build passed; its existing 501.15 kB minified JS chunk triggers a non-blocking 500 kB warning.
+- [x] Commit and push source; verified [cf91c19](https://github.com/Itsorh/community-services-directory/commit/cf91c19c148c919cb1a5f0e51b0ecb9773d1d4c2) and the updated CSS/asset on GitHub.
+- [ ] Check the final production deployment and independently verify representative responsive layouts during the broader regression pass. Local lint output for this session was not supplied separately.
+- [x] Learner chose to keep the full-size original education photo for future use. It is tracked in GitHub but not included in the Vite production output; keeping it increases repository storage/clone size but not the current hero image transfer.
+- [ ] Later: investigate code splitting and more efficient image formats/sizes after measuring real performance; do not change warning thresholds merely to hide the warning.
+
+Next lesson: wire Search/Enter to the existing results route, including URL-encoded q and an appropriate empty-query behaviour; retain the immediate live preview. Add the demo-data notice before wider sharing. No new paid service or package is needed.

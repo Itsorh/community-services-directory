@@ -360,3 +360,45 @@ This is a **two-row example only**; the actual approved update affected 15 categ
 | community-connections-and-volunteering | Handshake |
 
 **Safe rollout:** deploy frontend support for both original and new identifiers first, verify GitHub Actions, then update data. Keep old identifiers until no consumers need them. When a push is rejected, inspect the remote changes and run git pull --rebase origin main if appropriate; do not force push. If a docs-only commit was made remotely and your working tree is clean, git pull --ff-only origin main keeps devices synchronised.
+
+## 27 December — Responsive hero and optimising local images
+
+### CSS layout and typography
+
+- In row-direction flexbox, align-items controls the vertical/cross axis: flex-start (top), center (middle), flex-end (bottom). Add padding to create space within a background; margin creates space outside an element.
+- A fixed min-width can prevent a narrow layout from reflowing. Let the header container shrink; don't force two lines at narrow screen widths or higher zoom levels.
+- Border shorthand includes width, style and colour: `border-left: 8px solid #8d2e88;`. Without a border style, the default none means the border does not appear. box-sizing: border-box includes padding and border within the specified width.
+- clamp(minimum, preferred, maximum) gives fluid type with bounds. Apply it to the heading so that its line boxes respond as well as its linked text.
+
+```css
+.site-title h1 {
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0;
+}
+.page-container-hero a {
+  font-size: inherit;
+  padding: 0;
+}
+```
+
+An inline link's start padding can indent the first line but not subsequent fragments. Keep panel padding on the containing block. Verify the layout at 320/390/768/1440 CSS pixels, zoom to 200%, and check for horizontal scrolling and visible keyboard focus; repeat across the full application during the accessibility milestone.
+
+### Resize and compress a photograph (macOS)
+
+Run from the project root. These commands are built into macOS and do not require a new dependency.
+
+```bash
+sips -g pixelWidth -g pixelHeight src/assets/engin_akyurt-education-4520228.jpg
+sips -Z 1920 -s format jpeg -s formatOptions 80 \
+  src/assets/engin_akyurt-education-4520228.jpg \
+  --out src/assets/hero-optimised.jpg
+ls -lh src/assets/*.jpg
+```
+
+- -Z 1920 constrains the longest dimension and preserves the aspect ratio; formatOptions 80 specifies JPEG quality.
+- --out writes a separate file; keep the original as a backup. The learner chose to keep the full-size source in Git for future use; this affects repository storage/clone size but does not bundle an unreferenced asset into the production build.
+- Update the CSS background-image URL to the new filename, save, then run npm run build and inspect the actual dist asset names and sizes. A source file present in the repo is not necessarily bundled in the build.
+- Compare the image quality in normal desktop/mobile layouts. The 27 December build produced 407.81 kB versus 2,943.91 kB before optimisation: (1 - 407.81 / 2943.91) × 100 ≈ 86.1% reduction. The result depends on image content and quality; there is no universal target file size. Verify real network performance separately.
+- A Vite chunk-size warning is not a build failure. Distinguish minified JS size (501.15 kB here) from compressed transfer estimates (147.14 kB gzip). Later, measure and consider route-level lazy loading/code splitting instead of increasing the warning threshold to suppress it.
+- Stage explicit files when only some local assets should be committed: git add src/App.css src/assets/hero-optimised.jpg. Review git status --short before committing. If an unused original was already tracked, preserve a backup and confirm references before removing it from the working tree; Git history retains old versions.

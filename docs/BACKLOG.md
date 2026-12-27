@@ -68,3 +68,10 @@ The design is inspired by familiar faceted search layouts, not a request to copy
 | Optional service logos (later) | Add two or three fictional/demo-approved logos as local assets first; use the shared CategoryIcon when logo is absent or fails to load. Keep logo size consistent, avoid redundant alt text beside the service name, and verify both search-card variants. No upload/storage functionality yet. |
 | Potential editorial logo upload | Only if needed after the prototype: choose approved storage/API, validate file type and size, authorise editor-only uploads, deletion and replacement, and review limits and possible charges before enabling. Production database, API, hosting and storage arrangements would be agreed with corporate IT. |
 | Icon-map maintenance | Verify no records or other consumers need Users, HandHeart, HeartPulse or CalendarDays before removing these backward-compatible entries. |
+
+## 27 December — Hero and image optimisation checkpoint
+
+- Completed the floating-panel redesign, responsive typography and optimised JPEG build (learner-reported responsive checks; broader production accessibility regression remains open).
+- Next hands-on lesson: make Search and Enter submit to /services?q=... with a safely encoded query. Preserve immediate previews, handle empty input and confirm browser refresh/back/forward and special characters. Add the historical-demo notice before wider sharing.
+- The learner chose to retain the original education photo in Git for future creative use. Vite already uses the smaller JPEG; no original-photo cleanup is planned.
+- Later optimisation: measure real cache/transfer and load metrics, consider alternative image formats or responsive variants and route-level code splitting for the existing chunk warning. No new package or paid feature is needed for the next lesson.
