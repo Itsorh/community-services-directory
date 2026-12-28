@@ -71,7 +71,6 @@ body {
   box-sizing: border-box;
   border-radius: 12px;
   border-left: #8d2e88 8px solid;
-  
 }
 
 .site-title h1 {
@@ -160,7 +159,7 @@ h4 {
 .search-panel {
   border-radius: 10px;
   box-sizing: border-box;
-  border: 1.5px solid #ddd;
+  border: 2px solid #8d2e88;
   background-color: #fff;
   margin-block: 2rem;
 }
@@ -190,7 +189,7 @@ h4 {
   align-items: center;
   gap: 10px;
   padding: 15px 15px 15px 14px;
-  color: #444;
+  color: #8d2e88;
 }
 
 .view-all-results {
@@ -373,21 +372,23 @@ h4 {
 
 /* Category colours */
 
-.category-grid li:nth-child(1) {
-  --category-colour: #e8ab3c;
+.category-grid li:nth-child(4n + 1) {
+  --category-colour: #8d2e88;
 }
 
-.category-grid li:nth-child(2) {
+.category-grid li:nth-child(4n + 2) {
   --category-colour: #4faece;
 }
 
-.category-grid li:nth-child(3) {
+.category-grid li:nth-child(4n + 3) {
   --category-colour: #9ec043;
 }
 
-.category-grid li:nth-child(4) {
+.category-grid li:nth-child(4n + 4) {
   --category-colour: #d43772;
 }
+
+
 
 .category-icon {
   width: 2.5rem;

@@ -1,3 +1,4 @@
+import SearchForm from '../components/SearchForm'
 import { useSearchParams } from 'react-router-dom'
 import Hero from '../components/Hero'
 import SearchResults from '../components/SearchResults'
@@ -10,9 +11,24 @@ const [results, setResults] = useState([])
 const [resultsLoading, setResultsLoading] = useState(true)
 const [resultsError, setResultsError] = useState('')
 const [resultsCount, setResultsCount] = useState(0)
-const [searchParams] = useSearchParams()
+const [searchParams, setSearchParams] = useSearchParams()
 const selectedCategory = searchParams.get('category')
 const searchQuery = searchParams.get('q') || ''
+const [query, setQuery] = useState(searchQuery)
+
+useEffect(() => {
+    const term = query.trim()
+
+    if (term === searchQuery) return
+
+    const timer = setTimeout(() => {
+        setSearchParams(term ? { q: term } : {}, {
+            replace: true
+        })
+    }, 400)
+
+    return () => clearTimeout(timer)
+}, [query, searchQuery, setSearchParams])
 
 useEffect(() => {
     async function getResults() {
@@ -60,8 +76,11 @@ useEffect(() => {
 return (
     <>
     <Hero siteName={siteName}/>
+    <section className="page-container search-panel">
+        <SearchForm query={query} setQuery={setQuery}/>
+    </section>
     <section className="page-container">
-    <SearchResults servicesLoading={resultsLoading} servicesError={resultsError} matchingServices={results} totalResults={resultsCount}/>
+        <SearchResults servicesLoading={resultsLoading} servicesError={resultsError} matchingServices={results} totalResults={resultsCount}/>
     </section>
     </>
  )

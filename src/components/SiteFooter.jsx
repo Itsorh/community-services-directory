@@ -5,7 +5,7 @@ export default function SiteFooter({siteName}) {
       <section className="page-container-footer">
         <div>
         <p>{siteName} &copy; {new Date().getFullYear()}</p>
-        <p>A react demonstration website only to develop coding knowledge and experience.</p>
+        <p>A react demonstration website, only to develop coding knowledge and experience.</p>
         </div>
         <div>
             <ul>
